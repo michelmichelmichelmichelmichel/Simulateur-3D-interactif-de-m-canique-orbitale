@@ -8,7 +8,13 @@
 export const PLANET_DATA = {
   mercury: { label: 'Mercure', radiusKm: 2439.7, color: '#a8a8a8', texture: 'mercuryTexture' },
   venus: { label: 'Vénus', radiusKm: 6051.8, color: '#e8cda2', texture: 'venusTexture' },
-  earth: { label: 'Terre', radiusKm: 6371.0, color: '#3a7bd5', texture: 'earthTexture' },
+  earth: {
+    label: 'Terre',
+    radiusKm: 6371.0,
+    color: '#3a7bd5',
+    texture: 'earthTexture',
+    nightTexture: 'earthNightTexture',
+  },
   mars: { label: 'Mars', radiusKm: 3389.5, color: '#c1440e', texture: 'marsTexture' },
   jupiter: { label: 'Jupiter', radiusKm: 69911, color: '#d8ca9d', texture: 'jupiterTexture' },
   saturn: {

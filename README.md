@@ -55,6 +55,9 @@ Ajouter `#debug` à l'URL pour afficher le panneau de réglages (lil-gui).
   https://nssdc.gsfc.nasa.gov/planetary/factsheet/
 - **Textures** (`public/textures/`) : [Solar System Scope](https://www.solarsystemscope.com/textures/),
   sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), non modifiées.
+- **Terre jour/nuit et atmosphère** : principe des shaders inspiré de la leçon « Earth
+  Shaders » de Three.js Journey ; crépuscule nautique (12°) selon la définition de
+  l'US Naval Observatory (Soleil à 12° sous l'horizon).
 - **Architecture du code** : inspirée de la leçon « Code structuring for bigger
   projects » du cours Three.js Journey (Bruno Simon).
 

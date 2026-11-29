@@ -207,3 +207,45 @@ respectée si on la change pendant le chargement des textures.
 Rotation de 90° de la Terre pour un quart de jour quand elle est cochée.
 Premier contrôle faussement négatif : l'animation était suspendue dans le panneau
 navigateur, l'horloge n'avançait donc pas.
+
+---
+
+## Session 02 — 2026-11-29 — Extension EF11 : Terre jour/nuit avec atmosphère
+
+**Auteur :** à compléter par le groupe
+**Outil :** Claude Code (extension VS Code)
+**Trace :** à exporter à la clôture de la session
+
+**Demande :** « modifie le programme pour faire l'exigence EF11 ».
+
+**Choix de l'IA :**
+- Classe `Earth` (sous-classe de `Planet`) avec ses shaders dans `World/shaders/` ;
+  les autres planètes ne changent pas. Principe de la leçon « Earth Shaders » de
+  Three.js Journey.
+- *Jour/nuit* : le produit scalaire normale · direction du Soleil est le sinus de
+  l'élévation du Soleil. Positif : loi de Lambert. Négatif : les lumières des villes
+  apparaissent progressivement jusqu'à −12° (crépuscule nautique).
+- *Direction du Soleil unique pour toute la Terre* (rayons parallèles), car les
+  tailles affichées sont exagérées. Elle ne dépend pas du mode d'échelle.
+- *Atmosphère* : effet de Fresnel sur le disque, et halo dessiné sur les faces arrière
+  d'une sphère plus grande. L'altitude vient du point du rayon visuel le plus proche
+  du centre de la Terre.
+- *Nuages écartés* : absents de l'exigence, et leur texture pèse près de 1 Mo (ENF6).
+
+**Critère d'acceptation renforcé par l'IA, après le développement :** le contrôle visuel
+a été complété par un test contre JPL Horizons (élévation du Soleil, 6 lieux, 4 dates).
+
+**Interaction significative n°5 — Un écart révélé par le test.**
+Le seuil de 0,1° d'abord choisi par l'IA faisait échouer 18 tests (écart max 0,31°).
+Cause trouvée : le méridien W de la Terre du modèle UAI 2009, approché, est décalé de
+0,31° à 0,37° par rapport à l'angle de rotation terrestre. Aux pôles, où W n'intervient
+pas, l'écart est inférieur à 0,01°. Le seuil est passé à 0,5° et les pôles ont leur
+propre test à 0,01° ; les données de `rotation.js` n'ont pas été modifiées.
+Le test existant de midi à Greenwich (seuil 0,75°) ne pouvait pas voir cet écart.
+**Décision du groupe :** garder la valeur publiée par l'UAI (recommandation de l'IA : la
+source reste citable et la limite est documentée dans `docs/exigences.md`).
+
+**Vérifié par l'IA dans Chrome (rendu logiciel) :** vues de jour, du terminateur et de
+nuit ; modes « Lisible » et « Réelle » ; matériau de secours si la texture de nuit
+manque ; 21 appels de dessin en vue d'ensemble ; aucune erreur de shader.
+**Non vérifié :** fluidité (ENF4) sur carte graphique, Firefox et Edge.

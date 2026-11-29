@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import Experience from '../Experience.js'
 import Sun from './Sun.js'
 import Planet from './Planet.js'
+import Earth from './Earth.js'
 import Stars from './Stars.js'
 import Labels from './Labels.js'
 import { PLANET_NAMES } from '../../physics/elements.js'
@@ -28,9 +29,10 @@ export default class World {
       this.scene.add(this.ambient)
 
       this.sun = new Sun()
-      this.planets = PLANET_NAMES.map(
-        (key, index) => new Planet(key, index, PLANET_DATA[key], this.clock.jd),
-      )
+      this.planets = PLANET_NAMES.map((key, index) => {
+        const PlanetClass = key === 'earth' ? Earth : Planet
+        return new PlanetClass(key, index, PLANET_DATA[key], this.clock.jd)
+      })
       this.labels = new Labels([this.sun, ...this.planets])
       this.ready = true
     })

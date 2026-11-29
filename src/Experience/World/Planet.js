@@ -31,15 +31,9 @@ export default class Planet {
     this.position = this.group.position
     this.scene.add(this.group)
 
-    const texture = this.experience.resources.items[data.texture]
     this.mesh = new THREE.Mesh(
       new THREE.SphereGeometry(this.radius, 48, 24),
-      new THREE.MeshStandardMaterial({
-        // Avec une texture, la couleur doit rester blanche pour ne pas la teinter
-        ...(texture ? { map: texture } : { color: data.color }),
-        roughness: 1,
-        metalness: 0,
-      }),
+      this.createMaterial(data),
     )
     this.mesh.userData.body = this
     this.group.add(this.mesh)
@@ -59,6 +53,17 @@ export default class Planet {
 
     this.updateOrbit(jd)
     this.update(jd)
+  }
+
+  /** Matériau de la surface ; redéfini par Earth. */
+  createMaterial(data) {
+    const texture = this.experience.resources.items[data.texture]
+    return new THREE.MeshStandardMaterial({
+      // Avec une texture, la couleur doit rester blanche pour ne pas la teinter
+      ...(texture ? { map: texture } : { color: data.color }),
+      roughness: 1,
+      metalness: 0,
+    })
   }
 
   /**

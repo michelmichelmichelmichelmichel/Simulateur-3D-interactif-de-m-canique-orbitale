@@ -67,6 +67,17 @@ export function eclipticToScene({ x, y, z }, planetIndex = 0, scale = DEFAULT_SC
   return { x: x * k, y: z * k, z: -y * k }
 }
 
+/**
+ * Direction du Soleil (vecteur unitaire) vue d'un corps placé en `position` dans la scène :
+ * le Soleil est à l'origine. Une seule direction vaut pour toute la planète (rayons
+ * parallèles), comme dans la réalité où le Soleil est ≈ 23 500 rayons terrestres plus
+ * loin ; les tailles affichées, exagérées, fausseraient un calcul point par point.
+ */
+export function sunDirection({ x, y, z }) {
+  const r = Math.hypot(x, y, z)
+  return { x: -x / r, y: -y / r, z: -z / r }
+}
+
 /** Rayon d'affichage du Soleil : réduit si besoin pour ne pas englober Mercure. */
 export function sunRadius(scale = DEFAULT_SCALE) {
   return Math.min(SUN_RADIUS, 0.6 * sceneDistance(MERCURY_PERIHELION_AU, 0, scale))
