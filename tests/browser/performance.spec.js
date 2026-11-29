@@ -91,6 +91,8 @@ test('ENF6 : scène affichée en moins de 3 s en local, cache vide (médiane de 
 test('poids du premier chargement', async ({ page }) => {
   const sizes = {}
   page.on('response', async (response) => {
+    // blob: données déjà téléchargées, relues en mémoire
+    if (!response.url().startsWith('http')) return
     const body = await response.body().catch(() => Buffer.alloc(0))
     const kind = /\.(\w+)(\?|$)/.exec(response.url())?.[1] ?? 'html'
     sizes[kind] = (sizes[kind] ?? 0) + body.length

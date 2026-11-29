@@ -390,3 +390,20 @@ la signaler comme telle.
 
 **Décisions attendues du groupe :** quels défauts corriger, et comment trancher entre EF12 et
 EF14.3.
+
+### Correction des trois défauts prioritaires
+**Demande :** « Corrige les prioritaires ».
+
+**Corrections (IA), sans modifier les tests qui les avaient révélés :**
+- *Fiche* (`Hud.js`) : éléments créés avec `textContent` ; plus aucun `innerHTML`.
+- *Chargement* (`Resources.js`) : on renonce aux textures manquantes après 10 s sans recevoir
+  **aucun octet** d'aucune texture. Un délai fixe par texture aurait coupé les connexions
+  lentes mais actives. Coût mesuré avant/après : environ 30 ms.
+- *Caméra* : quand l'utilisateur interrompt une transition, le point visé rejoint le corps
+  suivi en 0,15 s ; la position de la caméra reste celle choisie par l'utilisateur.
+
+Nouveaux tests : chargement avec un réseau simulé (lent, muet, interrompu, 404, fermé en
+cours de route) et recentrage. **Défaut d'un test de l'IA corrigé :** le poids du chargement
+comptait aussi les `blob:`, relus en mémoire, depuis le passage à `fetch`.
+
+Les autres défauts restent ouverts.

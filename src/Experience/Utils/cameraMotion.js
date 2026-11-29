@@ -6,6 +6,9 @@
 /** Durée d'une transition (ms) ; EF13.5 demande entre 0,5 et 1,5 s. */
 export const TRANSITION_MS = 1000
 
+/** Durée du recentrage sur le corps suivi quand l'utilisateur interrompt une transition (ms). */
+export const RECENTER_MS = 150
+
 // Marge autour du système, pour que les orbites ne touchent pas le bord de l'écran
 const OVERVIEW_MARGIN = 1.1
 
@@ -95,6 +98,35 @@ export class CameraTransition {
         y: target.y + direction.y * reach,
         z: target.z + direction.z * reach,
       },
+      done: t === 1,
+    }
+  }
+}
+
+/**
+ * Après une transition interrompue, ramène le point visé sur le corps toujours suivi : la
+ * position de la caméra reste à l'utilisateur, seule la direction du regard est corrigée.
+ */
+export class Recentering {
+  /**
+   * @param {{x,y,z}} target point visé au moment de l'interruption
+   * @param {() => {x,y,z}} destination position actuelle du corps
+   */
+  constructor(target, destination) {
+    const end = destination()
+    this.gap = { x: target.x - end.x, y: target.y - end.y, z: target.z - end.z }
+    this.destination = destination
+    this.elapsed = 0
+  }
+
+  /** Avance de deltaMs ; renvoie le point visé et la fin éventuelle. */
+  update(deltaMs) {
+    this.elapsed += deltaMs
+    const t = Math.min(1, this.elapsed / RECENTER_MS)
+    const k = 1 - ease(t)
+    const end = this.destination()
+    return {
+      target: { x: end.x + this.gap.x * k, y: end.y + this.gap.y * k, z: end.z + this.gap.z * k },
       done: t === 1,
     }
   }

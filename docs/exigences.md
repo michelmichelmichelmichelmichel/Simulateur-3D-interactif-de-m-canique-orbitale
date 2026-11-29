@@ -44,8 +44,8 @@ dates hors de 1800–2050 (affichées, mais sans garantie de précision).
 | ENF3 | Exactitude des distances au Soleil | Écart relatif < 1 % | Idem | Atteint (max 0,19 %) |
 | ENF4 | Fluidité | ≥ 55 images/s en médiane pendant 30 s, sur les deux machines du groupe | `stats.js` ou `renderer.info`, mode « Lisible » puis « Réelle » | Atteint sur une machine (59,9) ; seconde machine à mesurer |
 | ENF5 | Coût de rendu | ≤ 30 appels de dessin par image | `renderer.info.render.calls` | Atteint (23 appels avec les anneaux, l'atmosphère et la Lune) |
-| ENF6 | Temps de chargement | Scène affichée en < 3 s en local | `npm run test:perf` | Atteint (0,43 s) |
-| ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | **Non atteint** : 7 tests en échec (voir `evaluation.md`) |
+| ENF6 | Temps de chargement | Scène affichée en < 3 s en local | `npm run test:perf` | Atteint (0,46 s) |
+| ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | **Non atteint** : 6 tests en échec (voir `evaluation.md`) |
 | ENF8 | Testabilité | Calcul orbital indépendant de Three.js ; couverture de `src/physics/` ≥ 90 % | `vitest --coverage` | Atteint (98,6 % des instructions, 92,9 % des branches) |
 | ENF9 | Compatibilité | Fonctionne sur les dernières versions de Chrome, Firefox et Edge | `npm run test:browser`, `npm run test:firefox` | Chrome et Firefox testés (échecs dans `evaluation.md`) ; Edge à vérifier |
 | ENF10 | Traçabilité des sources | Données, formules et textures citées | README, commentaires du code | Atteint |

@@ -1,8 +1,8 @@
 import Experience from '../Experience.js'
 
 /**
- * Écran de chargement (EF14.5). Une texture introuvable compte comme chargée
- * (Utils/Resources.js) : elle ne bloque donc pas l'écran.
+ * Écran de chargement (EF14.5). Une texture introuvable, ou qui ne répond pas,
+ * compte comme chargée (Utils/Resources.js) : elle ne bloque donc pas l'écran.
  */
 export default class Loading {
   constructor() {

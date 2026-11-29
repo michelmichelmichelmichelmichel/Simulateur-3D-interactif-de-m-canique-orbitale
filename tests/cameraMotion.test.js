@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { CameraTransition, TRANSITION_MS, ease, overviewDistance, raiseElevation } from '../src/Experience/Utils/cameraMotion.js'
+import { CameraTransition, TRANSITION_MS, ease, overviewDistance, raiseElevation, Recentering, RECENTER_MS } from '../src/Experience/Utils/cameraMotion.js'
 import { SCALE_MODES, sceneDistance } from '../src/Experience/World/scale.js'
 
 const start = { target: { x: 0, y: 0, z: 0 }, offset: { x: 0, y: 60, z: 80 } }
@@ -56,6 +56,18 @@ describe('CameraTransition', () => {
     expect(ease(0)).toBe(0)
     expect(ease(0.5)).toBe(0.5)
     expect(ease(1)).toBe(1)
+  })
+})
+
+describe('Recentrage après une transition interrompue', () => {
+  it('part du point visé, sans saut, et arrive sur le corps même s’il se déplace', () => {
+    const body = { x: 30, y: 0, z: -4 }
+    const recentering = new Recentering({ x: 5, y: 1, z: 0 }, () => body)
+    expect(recentering.update(0).target).toEqual({ x: 5, y: 1, z: 0 })
+    body.x += 3
+    const { target, done } = recentering.update(RECENTER_MS)
+    expect(done).toBe(true)
+    expect(distanceBetween(target, body)).toBeCloseTo(0, 10)
   })
 })
 

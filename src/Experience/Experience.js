@@ -82,6 +82,7 @@ export default class Experience {
     this.selection.destroy()
     this.ui.destroy()
     this.loading.destroy()
+    this.resources.destroy()
     instance = null
   }
 }
