@@ -334,3 +334,35 @@ texture bloquée.
 **Vérifié dans Chrome (rendu logiciel) :** noms sans recouvrement dans les 5 modes
 d'échelle et sur 3 tailles d'écran, temps en marche compris ; les contrôles d'EF13 ont
 été rejoués sans régression. **Non vérifié :** vrai téléphone, Firefox, Edge.
+
+### EF15 — La Lune autour de la Terre
+**Demande :** « Effectue EF15 maintenant » (7 sous-exigences).
+
+**Choix de l'IA :**
+- `src/physics/moon.js` : théorie de Meeus tronquée (fonctions pures), phase et orbite.
+- `rotation.js` : la Lune est ajoutée au modèle UAI déjà utilisé, avec ses termes
+  périodiques d'au moins 0,02°.
+- Taille : rapport réel avec la Terre. Distance : 0,88 unité en moyenne dans tous les
+  modes, avec les variations réelles entre périgée et apogée.
+- Phase : éclairage calculé avec la vraie direction du Soleil. Avec le Soleil affiché,
+  l'erreur atteindrait environ 4°, la distance Terre–Lune étant exagérée.
+- La Lune est placée sous la Terre dans la liste ; raccourci L. Les raccourcis 0 à 8
+  ne changent pas.
+
+**Données écrites de mémoire par l'IA, puis validées :** les coefficients de Meeus et de l'UAI
+ont été écrits de mémoire. JPL Horizons, source indépendante, les confirme : 0,023° en
+direction, 0,012 % en distance, 0,03° sur l'orientation. Les dates des phases de 2024
+utilisées dans les tests sont aussi citées de mémoire (USNO) ; elles concordent avec le
+calcul, mais **le groupe doit les vérifier à la source**, ainsi que les références au livre.
+
+**Défaut trouvé au contrôle visuel :** en suivant la Lune, la Terre la cachait entièrement
+15 % du mois. La caméra se place maintenant au moins à 50° au-dessus du plan de l'orbite :
+0 % après correction. Une partie du disque peut encore être frôlée par la Terre.
+
+**Faux problèmes :** un test trop lent quand la machine était chargée (allégé), et des
+contrôles qui visaient la 5ᵉ ligne de la liste, devenue la Lune.
+
+**Vérifié dans Chrome (rendu logiciel) :** face visible et quatre phases vues de la Terre,
+suivi dans les 5 modes d'échelle et temps en marche, clic, liste, raccourci, mobile, texture
+manquante, 23 appels de dessin ; contrôles d'EF13 et EF14 rejoués sans régression.
+**Non vérifié :** vrai téléphone, Firefox, Edge, fluidité sur carte graphique.

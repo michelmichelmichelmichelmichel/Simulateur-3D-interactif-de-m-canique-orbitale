@@ -30,13 +30,14 @@ export default class Camera {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   }
 
-  /** Va vers un point (éventuellement mobile) en gardant l'angle de vue. */
-  flyTo(destination, distance) {
+  /** Va vers un point (éventuellement mobile) en gardant l'angle de vue, sauf hauteur minimale. */
+  flyTo(destination, distance, minElevation) {
     this.transition = new CameraTransition({
       target: this.controls.target,
       offset: this.instance.position.clone().sub(this.controls.target),
       destination,
       distance,
+      minElevation,
       // Réglage du système « réduire les animations » : déplacement immédiat
       duration: this.reducedMotion.matches ? 0 : TRANSITION_MS,
     })

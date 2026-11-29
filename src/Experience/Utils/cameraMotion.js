@@ -26,9 +26,22 @@ export function overviewDistance(radius, verticalFovDegrees, aspect) {
 }
 
 /**
+ * Relève une direction (vecteur unitaire, y vers le haut) pour qu'elle fasse au moins
+ * `minDegrees` avec le plan horizontal, sans changer son azimut.
+ */
+export function raiseElevation({ x, y, z }, minDegrees) {
+  const sin = Math.sin((minDegrees * Math.PI) / 180)
+  if (y >= sin) return { x, y, z }
+  const horizontal = Math.hypot(x, z)
+  const k = Math.sqrt(1 - sin * sin) / (horizontal || 1)
+  // Vue exactement de dessous : aucun azimut à conserver, on en choisit un
+  return horizontal ? { x: x * k, y: sin, z: z * k } : { x: 0, y: sin, z: k }
+}
+
+/**
  * Transition vers un corps qui peut se déplacer : à chaque image, on interpole entre le
  * point visé au départ et la position ACTUELLE du corps ; la caméra arrive donc sur lui
- * même si le temps s'écoule. L'angle de vue est conservé ; la distance varie de façon
+ * même si le temps s'écoule. L'angle de vue est conservé (sauf hauteur minimale demandée) ; la distance varie de façon
  * géométrique (vitesse de zoom apparente constante).
  */
 export class CameraTransition {
@@ -38,9 +51,10 @@ export class CameraTransition {
    * @param {{x,y,z}} options.offset position de la caméra par rapport à ce point
    * @param {() => {x,y,z}} options.destination position actuelle du corps
    * @param {number} options.distance distance finale au corps
+   * @param {number} [options.minElevation] hauteur minimale finale de la caméra (degrés)
    * @param {number} options.duration durée en ms (0 : immédiat)
    */
-  constructor({ target, offset, destination, distance, duration = TRANSITION_MS }) {
+  constructor({ target, offset, destination, distance, minElevation, duration = TRANSITION_MS }) {
     this.start = { x: target.x, y: target.y, z: target.z }
     this.startDistance = Math.hypot(offset.x, offset.y, offset.z)
     this.direction = {
@@ -48,6 +62,8 @@ export class CameraTransition {
       y: offset.y / this.startDistance,
       z: offset.z / this.startDistance,
     }
+    this.endDirection =
+      minElevation === undefined ? this.direction : raiseElevation(this.direction, minElevation)
     this.destination = destination
     this.distance = distance
     this.duration = duration
@@ -66,12 +82,18 @@ export class CameraTransition {
       z: this.start.z + (end.z - this.start.z) * k,
     }
     const distance = this.startDistance * (this.distance / this.startDistance) ** k
+    const direction = {
+      x: this.direction.x + (this.endDirection.x - this.direction.x) * k,
+      y: this.direction.y + (this.endDirection.y - this.direction.y) * k,
+      z: this.direction.z + (this.endDirection.z - this.direction.z) * k,
+    }
+    const reach = distance / Math.hypot(direction.x, direction.y, direction.z)
     return {
       target,
       position: {
-        x: target.x + this.direction.x * distance,
-        y: target.y + this.direction.y * distance,
-        z: target.z + this.direction.z * distance,
+        x: target.x + direction.x * reach,
+        y: target.y + direction.y * reach,
+        z: target.z + direction.z * reach,
       },
       done: t === 1,
     }

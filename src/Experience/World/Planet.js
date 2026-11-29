@@ -1,16 +1,15 @@
 import * as THREE from 'three'
 import Experience from '../Experience.js'
 import { heliocentricPosition, orbitPath } from '../../physics/kepler.js'
-import { poleFrame, rotationAngles, rotationPeriodHours, axialTilt } from '../../physics/rotation.js'
-import { eclipticToScene, eclipticMatrixToScene, planetRadius } from './scale.js'
+import { axialTilt } from '../../physics/rotation.js'
+import { eclipticToScene, planetRadius } from './scale.js'
+import { orientAxis, rotationPeriodText, spinAngle } from './orientation.js'
 
 const ORBIT_SEGMENTS = 256
 // Les éléments orbitaux évoluent lentement : on ne recalcule l'ellipse qu'une fois par an simulé
 const ORBIT_REFRESH_DAYS = 365
-const ORBIT_OPACITY = 0.35
-const ORBIT_HIGHLIGHT_OPACITY = 1
-
-const poleMatrix = new THREE.Matrix4()
+export const ORBIT_OPACITY = 0.35
+export const ORBIT_HIGHLIGHT_OPACITY = 1
 
 export default class Planet {
   /**
@@ -125,12 +124,10 @@ export default class Planet {
     this.group.position.set(p.x, p.y, p.z)
 
     // Orientation de l'axe (modèle UAI), puis rotation propre d'un angle W autour de cet axe
-    const [a, b, c, d, e, f, g, h, i] = eclipticMatrixToScene(poleFrame(this.key, jd))
-    poleMatrix.set(a, b, c, 0, d, e, f, 0, g, h, i, 0, 0, 0, 0, 1)
-    this.group.quaternion.setFromRotationMatrix(poleMatrix)
+    orientAxis(this.group, this.key, jd)
     // Option « Rotation des planètes » désactivée : la planète garde sa dernière orientation
     // (l'axe reste incliné). Réactivée, elle reprend l'angle réel de la date simulée.
-    if (this.display.rotation) this.mesh.rotation.y = rotationAngles(this.key, jd).W % (2 * Math.PI)
+    if (this.display.rotation) this.mesh.rotation.y = spinAngle(this.key, jd)
 
     if (Math.abs(jd - this.orbitJd) > ORBIT_REFRESH_DAYS) this.updateOrbit(jd)
   }
@@ -149,14 +146,9 @@ export default class Planet {
   /** Lignes affichées dans le panneau d'information. */
   getInfo() {
     const { x, y, z } = this.heliocentric
-    const hours = rotationPeriodHours(this.key)
-    const period =
-      Math.abs(hours) > 48
-        ? `${(Math.abs(hours) / 24).toFixed(1)} jours`
-        : `${Math.floor(Math.abs(hours))} h ${String(Math.round((Math.abs(hours) % 1) * 60)).padStart(2, '0')} min`
     return [
       `Distance au Soleil : ${Math.hypot(x, y, z).toFixed(3)} AU`,
-      `Rotation sidérale : ${period}${hours < 0 ? ' (rétrograde)' : ''}`,
+      `Rotation sidérale : ${rotationPeriodText(this.key)}`,
       `Inclinaison de l'axe : ${axialTilt(this.key, this.jd).toFixed(1)}°`,
     ]
   }

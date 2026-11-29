@@ -47,7 +47,7 @@ Ce que les exigences suivantes corrigent dans l'interface actuelle :
 |---|---|---|---|---|---|
 | EF13.1 | Barre de temps en bas de l'écran : lecture/pause, sens, vitesse, date | Indispensable | Pause, sens et vitesse accessibles en 1 clic ; l'état affiché est toujours celui de l'horloge, même changé au clavier ou dans lil-gui, et inversement | Contrôle dans le navigateur | Fait |
 | EF13.2 | Choisir la date dans un calendrier, avec un bouton « Aujourd'hui » | Indispensable | Aucune saisie au clavier nécessaire ; une date vide ou invalide ne change pas l'horloge | `tests/dateInput.test.js` + contrôle | Fait |
-| EF13.3 | Liste des corps pour les sélectionner sans les viser | Indispensable | Le Soleil, les 8 planètes et la Lune sont accessibles en 2 clics au plus ; le corps sélectionné est mis en évidence | Contrôle dans le navigateur | En cours (il manque la Lune, EF15) |
+| EF13.3 | Liste des corps pour les sélectionner sans les viser | Indispensable | Le Soleil, les 8 planètes et la Lune sont accessibles en 2 clics au plus ; le corps sélectionné est mis en évidence | Contrôle dans le navigateur | Fait |
 | EF13.4 | Bouton « Vue d'ensemble » | Indispensable | Libère la caméra et montre tout le système, dans les 5 modes d'échelle | `tests/cameraMotion.test.js` + contrôle | Fait |
 | EF13.5 | Transition fluide de la caméra vers le corps choisi | Souhaitable | Durée entre 0,5 et 1,5 s ; arrive sur le corps même si le temps s'écoule ; interrompue par une action de l'utilisateur ; immédiate si le système demande moins d'animations | `tests/cameraMotion.test.js` + contrôle | Fait |
 | EF13.6 | Réglages d'échelle et d'affichage dans le panneau lil-gui, conservé, repliable, libellés complets | Indispensable | Aucun libellé tronqué ; panneau fermé par défaut ; ne recouvre pas la nouvelle interface ; les 5 modes et toutes les options actuelles sont conservés | Contrôle dans le navigateur | Fait |
@@ -69,21 +69,25 @@ Ce que les exigences suivantes corrigent dans l'interface actuelle :
 
 | Id | Sous-exigence | Priorité | Critère d'acceptation | Vérification | État |
 |---|---|---|---|---|---|
-| EF15.1 | Calculer la position géocentrique de la Lune à une date (fonction pure, `src/physics/`) | Indispensable | Écart de direction < 0,5° et de distance < 1 % avec JPL Horizons, 10 dates de 1850 à 2049 | Test automatique | À faire |
-| EF15.2 | Afficher la Lune texturée près de la Terre | Indispensable | Direction Terre → Lune conservée à 0,01° près dans la scène ; couleur unie si la texture manque | Test automatique + contrôle | À faire |
-| EF15.3 | Distance et taille adaptées à l'affichage | Indispensable | Rapport des rayons Lune/Terre réel (0,273) ; dans les modes Lisible, Réelle, Logarithmique et Rails, la Lune ne touche ni la Terre et son halo, ni Vénus, ni Mars | Test automatique, 1800–2050 | À faire |
-| EF15.4 | Tracer l'orbite de la Lune | Souhaitable | La Lune se trouve sur l'orbite tracée, à un rayon lunaire affiché près | Test automatique | À faire |
-| EF15.5 | Même face toujours tournée vers la Terre | Indispensable | Le point de la Lune face à la Terre reste à moins de 9° du méridien origine en longitude et de 8° de l'équateur en latitude (librations) | Test automatique | À faire |
-| EF15.6 | Phases de la Lune | Souhaitable | Fraction éclairée conforme à JPL Horizons à 2 points de pourcentage près ; face éclairée tournée vers le Soleil | Test automatique + contrôle | À faire |
-| EF15.7 | Sélectionner, suivre et nommer la Lune | Indispensable | Mêmes actions que pour une planète (EF4, EF12) ; la caméra s'approche assez pour que la Lune occupe au moins 1/8 de la hauteur de l'écran | Contrôle dans le navigateur | À faire |
+| EF15.1 | Calculer la position géocentrique de la Lune à une date (fonction pure, `src/physics/`) | Indispensable | Écart de direction < 0,5° et de distance < 1 % avec JPL Horizons, 10 dates de 1850 à 2049 | `tests/moon.test.js` | Fait |
+| EF15.2 | Afficher la Lune texturée près de la Terre | Indispensable | Direction Terre → Lune conservée à 0,01° près dans la scène ; couleur unie si la texture manque | `tests/moon.test.js` + contrôle | Fait |
+| EF15.3 | Distance et taille adaptées à l'affichage | Indispensable | Rapport des rayons Lune/Terre réel (0,273) ; dans les modes Lisible, Réelle, Logarithmique et Rails, la Lune ne touche ni la Terre et son halo, ni Vénus, ni Mars | `tests/moon.test.js`, 1800–2050 | Fait |
+| EF15.4 | Tracer l'orbite de la Lune | Souhaitable | La Lune se trouve sur l'orbite tracée, à un rayon lunaire affiché près | `tests/moon.test.js` | Fait |
+| EF15.5 | Même face toujours tournée vers la Terre | Indispensable | Le point de la Lune face à la Terre reste à moins de 9° du méridien origine en longitude et de 8° de l'équateur en latitude (librations) | `tests/moon.test.js` | Fait |
+| EF15.6 | Phases de la Lune | Souhaitable | Fraction éclairée conforme à JPL Horizons à 2 points de pourcentage près ; face éclairée tournée vers le Soleil | `tests/moon.test.js` + contrôle | Fait |
+| EF15.7 | Sélectionner, suivre et nommer la Lune | Indispensable | Mêmes actions que pour une planète (EF4, EF12) ; la caméra s'approche assez pour que la Lune occupe au moins 1/8 de la hauteur de l'écran | Contrôle dans le navigateur | Fait |
 
-**Choix techniques proposés :**
+**Précision mesurée (10 dates, JPL Horizons) :** direction 0,023° au plus (seuil 0,5°),
+distance 0,012 % (seuil 1 %), point face à la Terre 0,03°, fraction éclairée 0,03 point.
+
+**Choix techniques retenus :**
 - *Modèle de position :* théorie lunaire tronquée à ses principaux termes
   (J. Meeus, *Astronomical Algorithms*, 2ᵉ éd., chapitre 47). Une simple ellipse
   képlérienne, comme pour les planètes, ne suffit pas : le Soleil perturbe fortement
   l'orbite lunaire (l'évection seule déplace la Lune d'environ 1,27° en longitude).
-- *Termes retenus :* le plus petit nombre qui respecte le seuil de EF15.1, à
-  justifier par les tests.
+- *Termes retenus :* 22 en longitude et distance, 13 en latitude, soit plus que le
+  minimum nécessaire. Un second test à 0,05° détecte une erreur de coefficient, que le
+  seuil de 0,5° laisserait passer.
 - *Rotation :* modèle de l'UAI, comme pour les planètes (`rotation.js`).
 - *Texture :* `2k_moon.jpg`, Solar System Scope, CC BY 4.0, environ 1 Mo.
 - *Place disponible* (calculée par l'IA avec `kepler.js` et `scale.js`, 1800–2050,
@@ -127,7 +131,7 @@ Le nombre de satellites évolue : la date de consultation sera indiquée.
 |---|---|---|---|---|
 | ENF11 | Facilité d'utilisation | ≥ 4 personnes sur 5 réussissent seules, en moins de 30 s chacune, les 4 tâches : aller à une date, sélectionner Mars, changer de vitesse, revenir à la vue d'ensemble | Test avec 5 personnes extérieures au groupe | À mesurer |
 | ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | À mesurer |
-| ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 aujourd'hui, environ 23 attendus avec la Lune et son orbite | `renderer.info.render.calls` | À mesurer |
+| ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels) |
 | ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | À mesurer |
 | ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | À mesurer |
 | ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | Relecture | À mesurer |
@@ -156,6 +160,12 @@ Une sous-exigence correspond en général à un commit, avec ses tests.
 - Noms : en vue d'ensemble, ceux des petites planètes proches du Soleil sont masqués
   faute de place (3 ou 4 noms seulement sur un téléphone). Elles restent accessibles
   par la liste des corps.
+- Lune : sa phase est calculée avec la vraie direction du Soleil, qui diffère de quelques
+  degrés de celle du Soleil affiché. Les ombres et les éclipses ne sont pas simulées.
+- Lune : sa rotation reste active même si l'option « Rotation des planètes » est
+  désactivée, pour qu'elle montre toujours la même face.
+- Lune : en la suivant, la caméra se place à au moins 50° au-dessus du plan de
+  l'orbite, pour que la Terre ne la cache pas.
 - Les températures, masses et gravités sont des moyennes fixes ; elles ne dépendent
   pas de la date.
 

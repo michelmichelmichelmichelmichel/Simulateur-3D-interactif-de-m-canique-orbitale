@@ -75,7 +75,7 @@ export default class Selection {
     if (!body) return
 
     // On garde l'angle de vue actuel et on se rapproche à une distance adaptée à la taille du corps
-    this.camera.flyTo(() => body.position, Math.max(body.radius * 8, 4))
+    this.camera.flyTo(() => body.position, body.viewDistance ?? Math.max(body.radius * 8, 4), body.viewElevation)
     this.previousPosition.copy(body.position)
   }
 

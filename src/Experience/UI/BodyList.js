@@ -1,8 +1,8 @@
 import Experience from '../Experience.js'
 
 /**
- * Liste des corps (EF13.3) : construite à partir de world.bodies, elle contiendra la Lune
- * dès que celle-ci existera. Sur petit écran, le bouton « Corps » l'ouvre et la ferme.
+ * Liste des corps (EF13.3) : construite à partir de world.bodies, la Lune y figure
+ * sous la Terre. Sur petit écran, le bouton « Corps » l'ouvre et la ferme.
  */
 export default class BodyList {
   constructor(signal) {
@@ -26,10 +26,15 @@ export default class BodyList {
   }
 
   fill() {
-    this.items = this.experience.world.bodies.map((body) => {
+    const { bodies } = this.experience.world
+    // Un satellite est placé juste après sa planète
+    const ordered = bodies
+      .filter((body) => !body.parent)
+      .flatMap((body) => [body, ...bodies.filter((other) => other.parent === body)])
+    this.items = ordered.map((body) => {
       const button = document.createElement('button')
       button.type = 'button'
-      button.className = 'body-button'
+      button.className = body.parent ? 'body-button satellite' : 'body-button'
       button.style.setProperty('--body-color', body.color)
       button.textContent = body.label
       button.addEventListener('click', () => {

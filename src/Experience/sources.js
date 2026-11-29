@@ -9,6 +9,7 @@ export default [
   { name: 'venusTexture', type: 'texture', path: 'textures/2k_venus_atmosphere.jpg' },
   { name: 'earthTexture', type: 'texture', path: 'textures/2k_earth_daymap.jpg' },
   { name: 'earthNightTexture', type: 'texture', path: 'textures/2k_earth_nightmap.jpg' },
+  { name: 'moonTexture', type: 'texture', path: 'textures/2k_moon.jpg' },
   { name: 'marsTexture', type: 'texture', path: 'textures/2k_mars.jpg' },
   { name: 'jupiterTexture', type: 'texture', path: 'textures/2k_jupiter.jpg' },
   { name: 'saturnTexture', type: 'texture', path: 'textures/2k_saturn.jpg' },

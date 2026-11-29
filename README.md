@@ -53,6 +53,11 @@ Ajouter `#debug` à l'URL pour afficher le panneau de réglages (lil-gui).
 - **Rayons, inclinaisons des axes et périodes de rotation (valeurs de référence
   des tests)** : NASA Planetary Fact Sheet —
   https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+- **Position de la Lune** : J. Meeus, *Astronomical Algorithms*, 2ᵉ éd., Willmann-Bell
+  (1998), chapitres 47 et 48. Vérifiée contre JPL Horizons
+  (`scripts/fetch-horizons-moon.mjs`).
+- **Rotation et dimensions de la Lune** : rapport UAI 2009 (ci-dessus) et NASA Moon Fact
+  Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
 - **Textures** (`public/textures/`) : [Solar System Scope](https://www.solarsystemscope.com/textures/),
   sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), non modifiées.
 - **Terre jour/nuit et atmosphère** : principe des shaders inspiré de la leçon « Earth

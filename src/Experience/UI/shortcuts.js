@@ -21,6 +21,7 @@ export const SHORTCUTS = [
     keys: '0 à 8',
     label: 'Suivre le Soleil (0), Mercure (1)… Neptune (8)',
   },
+  { action: 'moon', letters: ['l'], keys: 'L', label: 'Suivre la Lune' },
   { action: 'help', letters: ['h'], keys: 'H', label: 'Afficher cette aide' },
 ]
 

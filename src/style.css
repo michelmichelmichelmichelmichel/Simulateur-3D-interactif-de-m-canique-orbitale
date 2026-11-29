@@ -146,6 +146,10 @@ body {
   font-weight: 600;
 }
 
+.ui .body-button.satellite {
+  padding-left: var(--space-5);
+}
+
 /* --- Barre de temps --- */
 
 .time-bar {

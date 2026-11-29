@@ -43,7 +43,7 @@ dates hors de 1800–2050 (affichées, mais sans garantie de précision).
 | ENF2 | Exactitude des positions (planètes géantes) | Écart angulaire < 0,5° avec JPL Horizons | Idem | Atteint (max 10,25′ ≈ 0,17°) |
 | ENF3 | Exactitude des distances au Soleil | Écart relatif < 1 % | Idem | Atteint (max 0,19 %) |
 | ENF4 | Fluidité | ≥ 55 images/s en médiane pendant 30 s, sur les deux machines du groupe | `stats.js` ou `renderer.info`, mode « Lisible » puis « Réelle » | À mesurer |
-| ENF5 | Coût de rendu | ≤ 30 appels de dessin par image | `renderer.info.render.calls` | Atteint (21 appels avec les anneaux et l'atmosphère) |
+| ENF5 | Coût de rendu | ≤ 30 appels de dessin par image | `renderer.info.render.calls` | Atteint (23 appels avec les anneaux, l'atmosphère et la Lune) |
 | ENF6 | Temps de chargement | Scène affichée en < 3 s en local | Onglet Réseau des outils de développement | À mesurer |
 | ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | Atteint |
 | ENF8 | Testabilité | Calcul orbital indépendant de Three.js ; couverture de `src/physics/` ≥ 90 % | `vitest --coverage` | Indépendance : atteint ; couverture : à mesurer |

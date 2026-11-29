@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import Planet from './Planet.js'
-import { sunDirection } from './scale.js'
+import { ATMOSPHERE_RADIUS_RATIO, sunDirection } from './scale.js'
 import earthVertexShader from './shaders/earth.vert.glsl?raw'
 import earthFragmentShader from './shaders/earth.frag.glsl?raw'
 import atmosphereFragmentShader from './shaders/atmosphere.frag.glsl?raw'
@@ -8,9 +8,8 @@ import atmosphereFragmentShader from './shaders/atmosphere.frag.glsl?raw'
 // Fin du crépuscule nautique : Soleil à 12° sous l'horizon
 // (définition de l'US Naval Observatory)
 const TWILIGHT_DEGREES = 12
-// Épaisseur exagérée pour être visible : l'air s'étend en réalité sur ≈ 100 km,
-// soit 1,6 % du rayon terrestre (ligne de Kármán)
-const ATMOSPHERE_RADIUS_RATIO = 1.05
+// L'épaisseur de l'atmosphère (scale.js) est exagérée pour être visible : l'air s'étend en
+// réalité sur ≈ 100 km, soit 1,6 % du rayon terrestre (ligne de Kármán)
 const ATMOSPHERE_COLOR = '#5aa9ff'
 
 /**

@@ -117,7 +117,9 @@ export default class UI {
       else selection.select(null)
     }
     else if (action === 'help') this.help.showModal()
-    else if (action === 'body') {
+    else if (action === 'moon') {
+      if (this.experience.world.ready) selection.select(this.experience.world.moon)
+    } else if (action === 'body') {
       const body = this.experience.world.bodies[index]
       if (body) selection.select(body)
     }

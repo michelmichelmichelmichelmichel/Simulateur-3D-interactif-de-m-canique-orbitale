@@ -3,10 +3,11 @@ import Experience from '../Experience.js'
 import Sun from './Sun.js'
 import Planet from './Planet.js'
 import Earth from './Earth.js'
+import Moon from './Moon.js'
 import Stars from './Stars.js'
 import Labels from './Labels.js'
 import { PLANET_NAMES } from '../../physics/elements.js'
-import { PLANET_DATA } from '../../data/planets.js'
+import { MOON_DATA, PLANET_DATA } from '../../data/planets.js'
 import { sceneDistance } from './scale.js'
 
 // Aphélie de Neptune (AU) : la plus grande distance à afficher
@@ -33,15 +34,20 @@ export default class World {
         const PlanetClass = key === 'earth' ? Earth : Planet
         return new PlanetClass(key, index, PLANET_DATA[key], this.clock.jd)
       })
-      this.labels = new Labels([this.sun, ...this.planets])
+      const earth = this.planets[PLANET_NAMES.indexOf('earth')]
+      this.moon = new Moon(MOON_DATA, earth, this.clock.jd)
       this.ready = true
+      this.labels = new Labels(this.bodies)
       this.experience.camera.frame(this.systemRadius)
     })
   }
 
-  /** Corps célestes sélectionnables par clic (vide tant que les textures chargent). */
+  /**
+   * Corps célestes sélectionnables (vide tant que les textures chargent) : le Soleil, les
+   * planètes dans l'ordre (raccourcis 0 à 8), puis la Lune.
+   */
   get bodies() {
-    return this.ready ? [this.sun, ...this.planets] : []
+    return this.ready ? [this.sun, ...this.planets, this.moon] : []
   }
 
   /** Rayon (unités de scène) de l'orbite la plus éloignée, pour cadrer la caméra. */
@@ -54,18 +60,21 @@ export default class World {
     if (!this.ready) return
     this.sun.applyScale()
     for (const planet of this.planets) planet.applyScale(this.clock.jd)
+    this.moon.applyScale(this.clock.jd)
   }
 
   update() {
     if (!this.ready) return
     for (const planet of this.planets) planet.update(this.clock.jd)
+    // Après la Terre, dont elle suit la position
+    this.moon.update(this.clock.jd)
   }
 
   /** Noms et mise en évidence : après la caméra, une fois la vue de l'image connue. */
   updateLabels() {
     if (!this.ready) return
     const { selected, hovered } = this.experience.selection
-    for (const planet of this.planets) planet.setHighlighted(planet === selected || planet === hovered)
+    for (const body of [...this.planets, this.moon]) body.setHighlighted(body === selected || body === hovered)
     this.labels.update()
   }
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { CameraTransition, TRANSITION_MS, ease, overviewDistance } from '../src/Experience/Utils/cameraMotion.js'
+import { CameraTransition, TRANSITION_MS, ease, overviewDistance, raiseElevation } from '../src/Experience/Utils/cameraMotion.js'
 import { SCALE_MODES, sceneDistance } from '../src/Experience/World/scale.js'
 
 const start = { target: { x: 0, y: 0, z: 0 }, offset: { x: 0, y: 60, z: 80 } }
@@ -56,6 +56,38 @@ describe('CameraTransition', () => {
     expect(ease(0)).toBe(0)
     expect(ease(0.5)).toBe(0.5)
     expect(ease(1)).toBe(1)
+  })
+})
+
+describe('Hauteur minimale de la caméra (suivi de la Lune)', () => {
+  const elevation = ({ x, y, z }) => (Math.atan2(y, Math.hypot(x, z)) * 180) / Math.PI
+
+  it('relève une direction trop basse sans changer son azimut ni sa longueur', () => {
+    for (const low of [{ x: 0.6, y: 0, z: 0.8 }, { x: -0.48, y: -0.6, z: 0.64 }, { x: 0, y: -1, z: 0 }]) {
+      const raised = raiseElevation(low, 50)
+      expect(elevation(raised)).toBeCloseTo(50, 8)
+      expect(Math.hypot(raised.x, raised.y, raised.z)).toBeCloseTo(1, 10)
+      expect(raised.x * low.z).toBeCloseTo(raised.z * low.x, 10)
+    }
+  })
+
+  it('ne change pas une direction assez haute', () => {
+    const high = { x: 0, y: 0.8, z: 0.6 }
+    expect(raiseElevation(high, 50)).toEqual(high)
+  })
+
+  it('la transition arrive à cette hauteur, à la distance demandée', () => {
+    const transition = new CameraTransition({
+      target: { x: 0, y: 0, z: 0 },
+      offset: { x: 0, y: 1, z: 10 },
+      destination: () => ({ x: 5, y: 0, z: 0 }),
+      distance: 2.6,
+      minElevation: 50,
+    })
+    const { position } = transition.update(TRANSITION_MS)
+    const offset = { x: position.x - 5, y: position.y, z: position.z }
+    expect(elevation(offset)).toBeCloseTo(50, 8)
+    expect(Math.hypot(offset.x, offset.y, offset.z)).toBeCloseTo(2.6, 10)
   })
 })
 
