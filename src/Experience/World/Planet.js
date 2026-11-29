@@ -23,6 +23,7 @@ export default class Planet {
     this.key = key
     this.index = index
     this.label = data.label
+    this.color = data.color
     this.radius = planetRadius(data.radiusKm)
 
     // Groupe positionné sur l'orbite et orienté selon l'axe de la planète (axe y local = pôle nord) ;

@@ -249,3 +249,56 @@ source reste citable et la limite est documentée dans `docs/exigences.md`).
 nuit ; modes « Lisible » et « Réelle » ; matériau de secours si la texture de nuit
 manque ; 21 appels de dessin en vue d'ensemble ; aucune erreur de shader.
 **Non vérifié :** fluidité (ENF4) sur carte graphique, Firefox et Edge.
+
+### Exigences de la version 2 (interface, Lune, fiches)
+**Demande :** une nouvelle page d'exigences découpée en sous-exigences : interface plus
+facile à manipuler et à regarder, Lune, plus d'informations sur les planètes.
+
+**Proposition de l'IA :** `docs/exigences-v2.md`, EF13 à EF16 en 29 sous-exigences, avec
+priorités, critères mesurables et ordre de réalisation, rédigées avant le développement.
+L'IA a calculé la place disponible entre la Terre et Vénus : la taille de la Lune suit le
+rapport réel avec la Terre, car la règle des planètes la ferait toucher Vénus en mode
+« Lisible ».
+
+**Décisions du groupe :**
+- priorités et seuils validés ;
+- panneau lil-gui gardé pour l'instant (recommandation de l'IA écartée : elle proposait de
+  le réserver au mode `#debug`) ;
+- éclipses abandonnées (28 sous-exigences restantes).
+
+**À vérifier par le groupe :** les valeurs citées de mémoire par l'IA (Meeus, évection,
+librations).
+
+### EF13 — Interface plus facile à manipuler
+**Demande :** « Implémente EF13 » (8 sous-exigences).
+
+**Choix de l'IA :**
+- `src/Experience/UI/` : barre de temps, liste des corps, aide et raccourcis. Le HTML est
+  dans `index.html`. L'interface ne garde aucun état : elle relit l'horloge et la
+  sélection à chaque image, ce qui la garde synchronisée avec lil-gui et le clavier.
+- `Utils/cameraMotion.js` : transition de 1 s et cadrage, sans Three.js (testables). La
+  transition vise la position *actuelle* du corps, elle arrive donc sur lui même si le
+  temps s'écoule. L'angle de vue est conservé.
+- Calendrier : le champ date natif du navigateur, sans bibliothèque.
+- Raccourcis : une seule table sert à reconnaître les touches et à remplir l'aide.
+  Raccourcis ajoutés par l'IA, non demandés en détail : flèches, R, T, V, H et 0 à 8.
+- lil-gui gardé (décision du groupe), renommé « Réglages », fermé par défaut et élargi.
+
+**Changements d'autres parties :**
+- le cadrage de la vue d'ensemble était fixé à 2,1 fois le rayon du système, trop peu
+  vu de dessus ou sur un écran étroit : la distance est maintenant calculée ;
+- caméra plus reculable (2400) et étoiles plus lointaines (3000 à 3600) en conséquence ;
+- Échap et Espace sont gérés par `UI.js` (avant : `Selection.js` et `Controls.js`) ;
+- lil-gui refuse maintenant les dates impossibles (30 février).
+
+**Défauts trouvés par l'IA en contrôlant dans Chrome, puis corrigés :** sur tablette, les
+réglages ouverts recouvraient la fiche ; sur téléphone en paysage, la fiche cachait la
+planète et le titre des réglages s'écrasait.
+
+**Vérifié dans Chrome (rendu logiciel, clics et touches simulés) :** toutes les
+sous-exigences ; écrans de 360 × 640, 640 × 360, 768 × 1024, 844 × 390 et 1280 × 800 ;
+21 appels de dessin. **Non vérifié :** vrai téléphone, Firefox, Edge, aspect de la fenêtre
+du calendrier, fluidité sur carte graphique.
+
+**Reste à faire :** EF13.3 est en cours, la Lune n'existant pas encore. La liste est
+construite à partir de `world.bodies` et l'affichera d'elle-même.

@@ -15,6 +15,9 @@ Visualiseur 3D du système solaire, dans le navigateur, qui affiche la position
 satellites naturels (Lune comprise), planètes naines, astéroïdes, comètes,
 dates hors de 1800–2050 (affichées, mais sans garantie de précision).
 
+> **Suite :** [`exigences-v2.md`](exigences-v2.md) (29/11/2026) ajoute l'interface, la
+> Lune (qui entre dans le périmètre) et des fiches plus complètes.
+
 ## 2. Exigences fonctionnelles
 
 | Id | Exigence | Priorité | Critère d'acceptation | Vérification | État |

@@ -19,35 +19,353 @@ body {
   outline: none;
 }
 
-.hud {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  pointer-events: none;
-  text-shadow: 0 1px 3px #000;
+:root {
+  color-scheme: dark;
+  --panel: rgba(20, 20, 30, 0.85);
+  --control: #2b2d3d;
+  --control-hover: #3d4056;
+  --accent: #8cc4ff;
+  --text: #fff;
+  --warning: #ffb347;
+  --radius: 8px;
+  --gap: 6px;
+  --edge: 16px;
+  /* Hauteur des commandes : agrandie au toucher (EF13.8) */
+  --hit: 36px;
+  /* Mise à jour par UI.js */
+  --time-bar-height: 60px;
 }
 
-.hud-date {
-  font-size: 20px;
+/* --- Interface : barre d'outils, liste des corps, fiche, barre de temps (EF13) --- */
+
+.ui button,
+.ui select,
+.ui input,
+.help button {
+  min-width: var(--hit);
+  height: var(--hit);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ui button:hover:enabled,
+.ui select:hover,
+.ui input:hover,
+.help button:hover {
+  background: var(--control-hover);
+}
+
+.ui button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ui :focus-visible,
+.help :focus-visible,
+.lil-gui :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lil-gui :focus-visible {
+  outline-offset: -2px;
+}
+
+.toolbar {
+  position: fixed;
+  z-index: 10;
+  top: var(--edge);
+  left: var(--edge);
+  display: flex;
+  gap: var(--gap);
+}
+
+.ui-bodies {
+  display: none;
+}
+
+.bodies {
+  position: fixed;
+  z-index: 10;
+  top: calc(var(--edge) + var(--hit) + 10px);
+  left: var(--edge);
+  max-height: calc(100dvh - var(--hit) - var(--time-bar-height) - 2 * var(--edge) - 20px);
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  list-style: none;
+}
+
+.bodies:empty {
+  display: none;
+}
+
+.ui .body-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  text-align: left;
+}
+
+/* Le contour du focus ne doit pas être coupé par le défilement de la liste */
+.ui .body-button:focus-visible {
+  outline-offset: -2px;
+}
+
+.body-button::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--body-color);
+}
+
+.ui .body-button[aria-current='true'] {
+  background: var(--control-hover);
+  box-shadow: inset 3px 0 var(--accent);
+  font-weight: 600;
+}
+
+.time-bar {
+  position: fixed;
+  z-index: 10;
+  bottom: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap) 16px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.time-warning {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: var(--warning);
+}
+
+.time-warning:empty {
+  display: none;
+}
+
+/* Largeur fixe : la barre ne bouge pas quand le nom du mois change */
+.time-now {
+  min-width: 15.5em;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.hud-warning {
-  margin-top: 4px;
-  font-size: 13px;
-  color: #ffb347;
+.ui .icon {
+  padding: 0;
+  font-size: 18px;
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentcolor;
+  vertical-align: middle;
+}
+
+.time-play[aria-pressed='true'] .when-playing,
+.time-play[aria-pressed='false'] .when-paused {
+  display: none;
+}
+
+.ui .time-reverse[aria-pressed='true'] {
+  background: var(--accent);
+  color: #10131f;
 }
 
 .info {
   position: fixed;
-  top: 16px;
-  left: 16px;
-  max-width: calc(100vw - 32px);
+  z-index: 10;
+  top: calc(var(--edge) + var(--hit) + 10px);
+  left: calc(var(--edge) + 150px);
+  max-width: 320px;
   padding: 12px 16px;
-  border-radius: 8px;
-  background: rgba(20, 20, 30, 0.8);
+  border-radius: var(--radius);
+  background: var(--panel);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.help {
+  margin: auto;
+  max-width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #14141e;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.help::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.help h3 {
+  margin-top: 12px;
+}
+
+.help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 8px 0 16px;
+}
+
+.help kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--control);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* --- Panneau lil-gui --- */
+
+.lil-gui.lil-auto-place {
+  top: var(--edge);
+  right: var(--edge);
+  max-width: calc(100vw - 2 * var(--edge));
+  max-height: calc(100dvh - var(--time-bar-height) - 3 * var(--edge));
+  --font-size: 13px;
+  --input-font-size: 13px;
+  --widget-height: 26px;
+  --title-height: 36px;
+}
+
+/* Le titre garde sa hauteur quand le contenu défile */
+.lil-gui.lil-root > .lil-title {
+  flex-shrink: 0;
+}
+
+/* Fermé, il n'occupe que la place de son titre */
+.lil-gui.lil-auto-place.lil-closed:not(.lil-transition) {
+  width: 120px;
+}
+
+/* Pas assez de place pour la fiche et le panneau ouvert côte à côte */
+@media (max-width: 880px), (max-height: 500px) {
+  .panel-open .info {
+    display: none;
+  }
+}
+
+/* --- Écrans tactiles et petits écrans (EF13.8) --- */
+
+@media (pointer: coarse), (max-width: 760px), (max-height: 500px) {
+  :root {
+    --hit: 44px;
+  }
+
+  /* 16 px : iOS ne zoome pas la page quand un champ reçoit le focus */
+  .ui select,
+  .ui input {
+    font-size: 16px;
+  }
+
+  .lil-gui.lil-auto-place,
+  .lil-gui.lil-auto-place .lil-gui {
+    --widget-height: 44px;
+    --title-height: 44px;
+    --checkbox-size: 24px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  :root {
+    --edge: 8px;
+  }
+
+  .ui-bodies {
+    display: block;
+  }
+
+  .bodies {
+    display: none;
+    z-index: 12;
+    background: rgba(20, 20, 30, 0.96);
+  }
+
+  .bodies.open {
+    display: block;
+  }
+
+  .time-day {
+    display: none;
+  }
+
+  .time-now {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .time-bar {
+    padding: 6px;
+  }
+
+  .ui .time-date {
+    width: 136px;
+    padding: 0 6px;
+  }
+
+  .ui .time-speed {
+    width: 128px;
+  }
+
+  /* Fiche au-dessus de la barre de temps, basse pour laisser voir la scène */
+  .info {
+    top: auto;
+    left: var(--edge);
+    right: var(--edge);
+    bottom: calc(var(--time-bar-height) + 2 * var(--edge));
+    max-width: none;
+    max-height: min(112px, 35dvh);
+    overflow-y: auto;
+    padding: 8px 12px;
+  }
+
+  /* Sous la barre d'outils */
+  .lil-gui.lil-auto-place {
+    top: calc(var(--hit) + 2 * var(--edge));
+    max-height: calc(100dvh - var(--hit) - var(--time-bar-height) - 4 * var(--edge));
+  }
+}
+
+/* Téléphone en paysage : fiche étroite à gauche, pour ne pas cacher le corps suivi */
+@media (max-height: 500px) {
+  .info {
+    right: auto;
+    max-width: 36vw;
+  }
 }
 
 .info strong {

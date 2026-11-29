@@ -6,9 +6,9 @@ export default class Debug {
     this.active = window.location.hash === '#debug'
     if (this.active) {
       this.ui = new GUI({ title: 'Debug' })
-      // À gauche, pour ne pas recouvrir le panneau « Temps » placé à droite
+      // Au centre : la liste des corps est à gauche et les réglages à droite
       this.ui.domElement.style.right = 'auto'
-      this.ui.domElement.style.left = '16px'
+      this.ui.domElement.style.left = '40%'
     }
   }
 

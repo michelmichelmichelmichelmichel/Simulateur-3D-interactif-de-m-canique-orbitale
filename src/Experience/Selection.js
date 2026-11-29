@@ -33,14 +33,9 @@ export default class Selection {
     this.onPointerMove = (event) => {
       this.canvas.style.cursor = this.pick(event) ? 'pointer' : ''
     }
-    this.onKeyDown = (event) => {
-      if (event.key === 'Escape') this.select(null)
-    }
-
     this.canvas.addEventListener('pointerdown', this.onPointerDown)
     this.canvas.addEventListener('pointerup', this.onPointerUp)
     this.canvas.addEventListener('pointermove', this.onPointerMove)
-    window.addEventListener('keydown', this.onKeyDown)
   }
 
   /** Renvoie le corps céleste sous le pointeur, ou null. */
@@ -57,25 +52,30 @@ export default class Selection {
 
   select(body) {
     this.selected = body
+    this.camera.stop()
     if (!body) return
 
     // On garde l'angle de vue actuel et on se rapproche à une distance adaptée à la taille du corps
-    const position = body.position
-    const controls = this.camera.controls
-    const offset = this.camera.instance.position.clone().sub(controls.target)
-    offset.setLength(Math.max(body.radius * 8, 4))
-    controls.target.copy(position)
-    this.camera.instance.position.copy(position).add(offset)
-    this.previousPosition.copy(position)
+    this.camera.flyTo(() => body.position, Math.max(body.radius * 8, 4))
+    this.previousPosition.copy(body.position)
+  }
+
+  /** Libère la caméra et montre tout le système (EF13.4). */
+  overview() {
+    this.select(null)
+    this.camera.flyToOverview(this.world.systemRadius)
   }
 
   /** À appeler après la mise à jour des positions : la caméra suit le déplacement du corps. */
   update() {
     if (!this.selected) return
     const position = this.selected.position
-    const delta = position.clone().sub(this.previousPosition)
-    this.camera.instance.position.add(delta)
-    this.camera.controls.target.add(delta)
+    // Pendant une transition, la caméra rejoint elle-même la position actuelle du corps
+    if (!this.camera.transition) {
+      const delta = position.clone().sub(this.previousPosition)
+      this.camera.instance.position.add(delta)
+      this.camera.controls.target.add(delta)
+    }
     this.previousPosition.copy(position)
   }
 
@@ -83,6 +83,5 @@ export default class Selection {
     this.canvas.removeEventListener('pointerdown', this.onPointerDown)
     this.canvas.removeEventListener('pointerup', this.onPointerUp)
     this.canvas.removeEventListener('pointermove', this.onPointerMove)
-    window.removeEventListener('keydown', this.onKeyDown)
   }
 }

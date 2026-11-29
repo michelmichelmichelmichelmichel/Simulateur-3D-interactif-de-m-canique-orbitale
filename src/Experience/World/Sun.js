@@ -7,12 +7,13 @@ export default class Sun {
     this.experience = new Experience()
     this.scene = this.experience.scene
     this.label = 'Soleil'
+    this.color = '#ffcc33'
 
     const texture = this.experience.resources.items.sunTexture
     this.mesh = new THREE.Mesh(
       new THREE.SphereGeometry(SUN_RADIUS, 64, 32),
       // MeshBasicMaterial : le Soleil émet sa propre lumière, il n'est pas éclairé
-      new THREE.MeshBasicMaterial(texture ? { map: texture } : { color: '#ffcc33' }),
+      new THREE.MeshBasicMaterial(texture ? { map: texture } : { color: this.color }),
     )
     this.mesh.userData.body = this
     this.scene.add(this.mesh)

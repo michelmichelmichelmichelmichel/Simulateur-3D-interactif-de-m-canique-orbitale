@@ -7,11 +7,42 @@
   </head>
   <body>
     <canvas class="webgl"></canvas>
-    <div class="hud">
-      <div class="hud-date"></div>
-      <div class="hud-warning"></div>
+    <div class="ui">
+      <nav class="toolbar" aria-label="Navigation">
+        <button type="button" class="ui-bodies" aria-expanded="false" aria-controls="bodies">Corps</button>
+        <button type="button" class="ui-overview" title="Vue d'ensemble (V)">Vue d'ensemble</button>
+        <button type="button" class="ui-help" title="Aide et raccourcis (H)" aria-label="Aide et raccourcis">?</button>
+      </nav>
+      <ul class="bodies" id="bodies" aria-label="Corps célestes"></ul>
+      <div class="info hidden"></div>
+      <div class="time-bar" role="group" aria-label="Temps">
+        <p class="time-warning" role="status"></p>
+        <div class="time-row">
+          <button type="button" class="time-reverse icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14L2 12zM22 5v14L12 12z" /></svg>
+          </button>
+          <button type="button" class="time-play icon">
+            <svg class="when-paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+            <svg class="when-playing" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+          </button>
+          <button type="button" class="time-slower icon" title="Ralentir (←)" aria-label="Ralentir">−</button>
+          <select class="time-speed" aria-label="Vitesse"></select>
+          <button type="button" class="time-faster icon" title="Accélérer (→)" aria-label="Accélérer">+</button>
+        </div>
+        <div class="time-row">
+          <span class="time-now"><span class="time-day"></span> <span class="time-hour"></span></span>
+          <input type="date" class="time-date" min="1000-01-01" max="9999-12-31" aria-label="Aller à une date" />
+          <button type="button" class="time-today" title="Revenir à aujourd'hui (T)">Aujourd'hui</button>
+        </div>
+      </div>
     </div>
-    <div class="info hidden"></div>
+    <dialog class="help" aria-labelledby="help-title">
+      <h2 id="help-title">Aide</h2>
+      <p>Glisser pour tourner, molette ou pincement pour zoomer, clic sur un corps ou son nom pour le suivre.</p>
+      <h3>Raccourcis clavier</h3>
+      <dl></dl>
+      <form method="dialog"><button>Fermer</button></form>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

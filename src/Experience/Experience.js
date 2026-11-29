@@ -12,6 +12,7 @@ import Controls from './Controls.js'
 import { DEFAULT_SCALE } from './World/scale.js'
 import Selection from './Selection.js'
 import Hud from './Hud.js'
+import UI from './UI/UI.js'
 
 let instance = null
 
@@ -45,6 +46,7 @@ export default class Experience {
     this.controls = new Controls()
     this.selection = new Selection()
     this.hud = new Hud()
+    this.ui = new UI()
 
     this.sizes.on('resize', () => this.resize())
     this.time.on('tick', () => this.update())
@@ -62,6 +64,7 @@ export default class Experience {
     this.selection.update()
     this.camera.update()
     this.hud.update()
+    this.ui.update()
     this.renderer.update()
   }
 
@@ -74,6 +77,7 @@ export default class Experience {
     this.debug.destroy()
     this.controls.destroy()
     this.selection.destroy()
+    this.ui.destroy()
     instance = null
   }
 }

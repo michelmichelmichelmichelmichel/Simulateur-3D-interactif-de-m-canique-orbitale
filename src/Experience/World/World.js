@@ -35,6 +35,7 @@ export default class World {
       })
       this.labels = new Labels([this.sun, ...this.planets])
       this.ready = true
+      this.experience.camera.frame(this.systemRadius)
     })
   }
 

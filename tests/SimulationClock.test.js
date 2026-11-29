@@ -23,6 +23,16 @@ describe('SimulationClock', () => {
     expect(clock.jd).toBeCloseTo(J2000 - 0.1, 10)
   })
 
+  it('change de vitesse par crans, sans dépasser les extrêmes', () => {
+    const clock = new SimulationClock(start)
+    clock.stepSpeed(1)
+    expect(clock.daysPerSecond).toBe(SPEEDS['1 semaine / s'])
+    for (let i = 0; i < 10; i++) clock.stepSpeed(1)
+    expect(clock.daysPerSecond).toBe(SPEEDS['1 an / s'])
+    for (let i = 0; i < 10; i++) clock.stepSpeed(-1)
+    expect(clock.daysPerSecond).toBe(SPEEDS['Temps réel'])
+  })
+
   it("n'avance pas en pause", () => {
     const clock = new SimulationClock(start)
     clock.paused = true

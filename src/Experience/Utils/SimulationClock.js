@@ -38,6 +38,13 @@ export default class SimulationClock {
     this.jd += seconds * this.daysPerSecond * (this.reversed ? -1 : 1)
   }
 
+  /** Passe à la vitesse proposée suivante (+1) ou précédente (-1), sans dépasser les extrêmes. */
+  stepSpeed(step) {
+    const speeds = Object.values(SPEEDS)
+    const index = speeds.indexOf(this.daysPerSecond) + step
+    this.daysPerSecond = speeds[Math.min(speeds.length - 1, Math.max(0, index))]
+  }
+
   setDate(date) {
     this.jd = julianDate(date)
   }
