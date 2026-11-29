@@ -366,3 +366,27 @@ contrôles qui visaient la 5ᵉ ligne de la liste, devenue la Lune.
 suivi dans les 5 modes d'échelle et temps en marche, clic, liste, raccourci, mobile, texture
 manquante, 23 appels de dessin ; contrôles d'EF13 et EF14 rejoués sans régression.
 **Non vérifié :** vrai téléphone, Firefox, Edge, fluidité sur carte graphique.
+
+### Tests unitaires, d'intégration, de performance et de sécurité
+**Demande :** des tests pertinents, « quitte à ce qu'ils soient contraires » à ce que l'IA a
+implémenté.
+
+**Méthode de l'IA :** les tests sont écrits d'après les critères des exigences, JPL Horizons,
+le WCAG et l'OWASP, et non d'après le code. `src/` n'a pas été modifié ; les tests qui
+échouent restent en échec. Dépendances de développement ajoutées : Playwright et la
+couverture de Vitest. Nouvel échantillon de 62 dates au hasard (`horizons-random.json`) :
+les 10 dates d'origine ne couvraient pas 1800–1850.
+
+**Résultat :** 10 défauts ou désaccords trouvés dans le travail de l'IA, détaillés dans
+`docs/evaluation.md`, dont une contradiction entre EF12 et EF14.3 que l'IA avait créée sans
+la signaler comme telle.
+
+**Erreurs de l'IA pendant ce travail :**
+- première mesure de fluidité fausse (59,9 images/s sur un contexte WebGL perdu) : repérée
+  grâce au nom de la carte graphique, configuration corrigée, garde-fous ajoutés ;
+- un test faux (Espace sur le bouton « Fermer » de l'aide), corrigé ;
+- deux tests retirés, car portant sur des cas qu'un utilisateur ne peut pas provoquer ;
+- deux bugs injectés non détectés au premier passage : tests renforcés.
+
+**Décisions attendues du groupe :** quels défauts corriger, et comment trancher entre EF12 et
+EF14.3.

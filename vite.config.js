@@ -8,5 +8,11 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.js'],
     environment: 'node',
+    coverage: {
+      // ENF8 : couverture du calcul orbital
+      reportOnFailure: true,
+      include: ['src/physics/**/*.js'],
+      thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
+    },
   },
 })

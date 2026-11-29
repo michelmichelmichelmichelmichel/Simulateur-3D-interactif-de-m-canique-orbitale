@@ -43,4 +43,54 @@
 
 ## 2. Performance
 
-À mesurer : FPS, draw calls (`renderer.info`), temps de chargement, sur deux machines.
+Mesures du 29/11/2026, version de production, Chrome 158 sans fenêtre, 1280 × 800, carte
+Intel UHD Graphics (CML GT2). Reproduire : `npm run test:perf`. **Une seule machine ;
+ENF4 en demande deux.**
+
+| Mesure | Résultat | Seuil |
+|---|---|---|
+| Fluidité, 30 s, modes Lisible et Réelle, fiche ouverte (ENF4, ENF14) | 59,9 images/s en médiane | ≥ 55 |
+| Appels de dessin, 5 modes × 11 vues (ENF5, ENF13) | 23 au plus | ≤ 30 |
+| Chargement en local, cache vide, médiane de 5 (ENF6) | 0,43 s | < 3 s |
+| Calcul d'une image à 1 an/s, sans le rendu | 0,4 ms en médiane, 1,0 ms à 99 % | ≤ 4 ms, ≤ 16,7 ms |
+| Même calcul, processeur ralenti 4 fois | 1,6 ms en médiane | ≤ 16,7 ms |
+| Mémoire après 20 000 images et 300 sélections | + 145 ko, aucune ressource graphique en plus | < 1 Mo |
+| Poids du premier chargement | **5,8 Mo, dont 5,2 Mo de textures : échec** | < 5 000 Kio (Lighthouse) |
+
+L'affichage est limité à 60 images/s par le navigateur : la marge réelle n'est pas connue.
+
+## 3. Tests
+
+| Commande | Contenu | Résultat |
+|---|---|---|
+| `npm test` | unitaires, intégration sans navigateur, sécurité statique (522) | 515 réussis, 7 échecs |
+| `npm run test:coverage` | couverture de `src/physics/` (ENF8) | 98,6 % instructions, 92,9 % branches |
+| `npm run test:browser` | intégration dans Chrome (49) | 45 réussis, 4 échecs |
+| `npm run test:firefox` | les mêmes dans Firefox (49) | 46 réussis, 3 échecs |
+| `npm run test:perf` | performance (10) | 9 réussis, 1 échec |
+| `npm run test:security` | sécurité statique (24) et navigateur (9), `npm audit` | 2 et 1 échecs ; 0 vulnérabilité connue |
+
+Les tests sont déduits des exigences et de sources indépendantes. Ceux qui échouent ont été
+**laissés en échec** : aucun code de l'application n'a été modifié pour les faire passer.
+
+**Échecs et causes**
+
+| Test | Cause | Gravité |
+|---|---|---|
+| XSS dans la fiche ; `innerHTML` interdit (2 tests) | `Hud.js` écrit du HTML non échappé. Non exploitable aujourd'hui (données fixes), mais EF16 va y ajouter des textes | Moyenne |
+| EF14.5, texture qui ne répond jamais | Pas de délai maximal : l'écran de chargement reste affiché | Moyenne |
+| EF13.5, transition interrompue | Le corps reste « suivi » alors que la caméra vise un point vide (écart de 29 unités) | Moyenne |
+| Événement clavier sans `key` (2 tests) | `findShortcut` suppose que `key` existe toujours | Faible |
+| EF3 à 5 et 2 images/s (2 tests) | Chaque image avance d'au plus 100 ms : le temps ralentit sous 10 images/s. Choix volontaire, contraire au critère | Faible |
+| Temps réel à 144 Hz | Dérive de 0,23 % : arrondi de la date julienne à chaque image | Faible |
+| Version de Node | Le README annonce Node 20 ; Vitest 5 demande 22.12 ou plus | Faible |
+| CSP absente | L'application fonctionne sous une CSP stricte, mais n'en déclare pas | Faible |
+| Poids du chargement | 12 textures JPEG et PNG, non recompressées | Faible |
+| EF12, un nom par corps | **Contradiction entre exigences** : EF14.3 masque les noms qui se recouvrent | À décider |
+
+**Pertinence des tests :** 27 bugs ont été injectés un par un dans une copie du projet
+(signes, coefficients, oublis de mise à jour…) ; tous sont détectés par `npm test`. Deux ne
+l'étaient pas au premier passage : les tests ont été renforcés.
+
+**Limites :** Edge et un vrai téléphone ne sont pas testés. Les événements astronomiques des
+tests (passages, éclipses, conjonction) ont été cités de mémoire par l'IA.

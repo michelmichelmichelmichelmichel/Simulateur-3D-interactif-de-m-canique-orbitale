@@ -132,8 +132,8 @@ Le nombre de satellites évolue : la date de consultation sera indiquée.
 | ENF11 | Facilité d'utilisation | ≥ 4 personnes sur 5 réussissent seules, en moins de 30 s chacune, les 4 tâches : aller à une date, sélectionner Mars, changer de vitesse, revenir à la vue d'ensemble | Test avec 5 personnes extérieures au groupe | À mesurer |
 | ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | À mesurer |
 | ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels) |
-| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | À mesurer |
-| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | À mesurer |
+| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | Atteint sur une machine (59,9 images/s) |
+| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | **Non atteint** : EF3, EF12 (voir `evaluation.md`) |
 | ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | Relecture | À mesurer |
 
 ## 5. Ordre de réalisation proposé

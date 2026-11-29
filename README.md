@@ -23,7 +23,12 @@ Prérequis : Node.js 20 ou plus récent.
 ```bash
 npm install
 npm run dev     # serveur de développement
-npm test        # tests unitaires (Vitest)
+npm test        # tests unitaires, d'intégration et de sécurité statique (Vitest)
+npm run test:coverage   # couverture du calcul orbital
+npm run test:browser    # intégration dans Chrome (Playwright)
+npm run test:firefox    # la même dans Firefox (npx playwright install firefox)
+npm run test:perf       # performance
+npm run test:security   # sécurité et dépendances
 npm run lint    # analyse statique (ESLint)
 npm run build   # build de production dans dist/
 ```
