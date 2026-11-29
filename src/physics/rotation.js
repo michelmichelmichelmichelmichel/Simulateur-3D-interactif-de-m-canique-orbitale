@@ -15,8 +15,10 @@
  *
  * Simplification : les termes périodiques de très faible amplitude (Mercure,
  * Mars, Jupiter : moins de 0,01°) sont omis ; ceux de Neptune (≈ 0,7°) sont gardés.
+ * Lune (tableau 2 du même rapport) : seuls les termes d'au moins 0,02° sont gardés.
  */
 import { centuriesSinceJ2000, elementsAt, J2000 } from './kepler.js'
+import { moonPosition } from './moon.js'
 
 const DEG = Math.PI / 180
 
@@ -40,6 +42,30 @@ export const ROTATION_ELEMENTS = {
     periodic(T) {
       const N = (357.85 + 52.316 * T) * DEG
       return { alpha0: 0.7 * Math.sin(N), delta0: -0.51 * Math.cos(N), W: -0.48 * Math.sin(N) }
+    },
+  },
+  moon: {
+    alpha0: [269.9949, 0.0031],
+    delta0: [66.5392, 0.013],
+    W: [38.3213, 13.17635815],
+    periodic(T) {
+      const d = T * 36525
+      const E1 = (125.045 - 0.0529921 * d) * DEG
+      const E2 = (250.089 - 0.1059842 * d) * DEG
+      const E3 = (260.008 + 13.0120009 * d) * DEG
+      const E4 = (176.625 + 13.3407154 * d) * DEG
+      const E5 = (357.529 + 0.9856003 * d) * DEG
+      return {
+        alpha0: -3.8787 * Math.sin(E1) - 0.1204 * Math.sin(E2) + 0.07 * Math.sin(E3) - 0.0172 * Math.sin(E4),
+        delta0: 1.5419 * Math.cos(E1) + 0.0239 * Math.cos(E2) - 0.0278 * Math.cos(E3) + 0.0068 * Math.cos(E4),
+        W:
+          -1.4e-12 * d * d +
+          3.561 * Math.sin(E1) +
+          0.1208 * Math.sin(E2) -
+          0.0642 * Math.sin(E3) +
+          0.0158 * Math.sin(E4) +
+          0.0252 * Math.sin(E5),
+      }
     },
   },
 }
@@ -119,6 +145,14 @@ export function northPole(planet, jd) {
 
 /** Normale au plan de l'orbite (sens du mouvement orbital), repère écliptique. */
 export function orbitNormal(planet, jd) {
+  if (planet === 'moon') {
+    // Pas d'éléments képlériens : produit vectoriel de deux positions proches (1/100 jour)
+    const p = moonPosition(jd)
+    const q = moonPosition(jd + 0.01)
+    const n = { x: p.y * q.z - p.z * q.y, y: p.z * q.x - p.x * q.z, z: p.x * q.y - p.y * q.x }
+    const norm = Math.hypot(n.x, n.y, n.z)
+    return { x: n.x / norm, y: n.y / norm, z: n.z / norm }
+  }
   const { I, Omega } = elementsAt(planet, jd)
   return { x: Math.sin(I) * Math.sin(Omega), y: -Math.sin(I) * Math.cos(Omega), z: Math.cos(I) }
 }

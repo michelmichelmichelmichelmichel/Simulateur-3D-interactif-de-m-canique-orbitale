@@ -1,0 +1,64 @@
+/*
+ * Style commun (EF14.1) : chaque couleur, espacement, arrondi et taille de texte est
+ * défini ici, une seule fois. style.css n'utilise que ces variables ; les tests
+ * (tests/style.test.js) vérifient cette règle et les contrastes (EF14.2).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Couleurs de fond : translucides, mais assez opaques pour rester lisibles devant le Soleil */
+  --background: #000000;
+  --panel: rgba(18, 19, 30, 0.88);
+  --panel-solid: #12131e;
+  --label: rgba(18, 19, 30, 0.78);
+  --control: #2b2d3d;
+  --control-hover: #3d4056;
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --border: rgba(255, 255, 255, 0.14);
+
+  /* Couleurs de texte et d'accent */
+  --text: #ffffff;
+  --text-muted: #b9bdd0;
+  --accent: #8cc4ff;
+  --on-accent: #10131f;
+  --warning: #ffb347;
+
+  /* Tailles de texte */
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 18px;
+  --text-xl: 24px;
+  --text-input: 14px;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --edge: var(--space-4);
+
+  /* Arrondis */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-round: 50%;
+
+  /* Dimensions communes */
+  --hit: 36px;
+  --list-width: 140px;
+  --time-bar-height: 60px; /* mise à jour par UI.js */
+}
+
+/* Commandes agrandies au toucher (EF13.8) ; 16 px : iOS ne zoome pas sur les champs */
+@media (pointer: coarse), (max-width: 760px), (max-height: 500px) {
+  :root {
+    --hit: 44px;
+    --text-input: 16px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  :root {
+    --edge: var(--space-2);
+  }
+}

@@ -110,12 +110,28 @@ export default class UI {
     else if (action === 'faster') clock.stepSpeed(1)
     else if (action === 'today') clock.setDate(new Date())
     else if (action === 'overview') selection.overview()
-    else if (action === 'release') selection.select(null)
+    else if (action === 'hide') this.setHidden(!this.hidden)
+    else if (action === 'release') {
+      // Échap fait d'abord revenir l'interface, pour ne pas rester bloqué sans elle
+      if (this.hidden) this.setHidden(false)
+      else selection.select(null)
+    }
     else if (action === 'help') this.help.showModal()
     else if (action === 'body') {
       const body = this.experience.world.bodies[index]
       if (body) selection.select(body)
     }
+  }
+
+  get hidden() {
+    return document.body.classList.contains('ui-hidden')
+  }
+
+  /** Masque tout sauf la scène (EF14.6). Les raccourcis restent actifs. */
+  setHidden(hidden) {
+    document.body.classList.toggle('ui-hidden', hidden)
+    // Un élément masqué n'émet pas la fin du survol
+    if (hidden) this.selection.hover(null)
   }
 
   update() {

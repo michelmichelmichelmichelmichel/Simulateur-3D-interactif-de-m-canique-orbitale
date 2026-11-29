@@ -20,6 +20,9 @@ export default class Selection {
     this.raycaster = new THREE.Raycaster()
     this.pointer = new THREE.Vector2()
     this.selected = null
+    this.hovered = null
+    // Dernière position de la souris au-dessus de la scène (null ailleurs)
+    this.mouse = null
     this.previousPosition = new THREE.Vector3()
 
     this.onPointerDown = (event) => {
@@ -31,11 +34,17 @@ export default class Selection {
       if (moved <= CLICK_TOLERANCE_PX) this.select(this.pick(event))
     }
     this.onPointerMove = (event) => {
-      this.canvas.style.cursor = this.pick(event) ? 'pointer' : ''
+      // Au doigt, il n'y a pas de survol
+      if (event.pointerType !== 'touch') this.mouse = { clientX: event.clientX, clientY: event.clientY }
+    }
+    this.onPointerLeave = () => {
+      this.mouse = null
+      this.hover(null)
     }
     this.canvas.addEventListener('pointerdown', this.onPointerDown)
     this.canvas.addEventListener('pointerup', this.onPointerUp)
     this.canvas.addEventListener('pointermove', this.onPointerMove)
+    this.canvas.addEventListener('pointerleave', this.onPointerLeave)
   }
 
   /** Renvoie le corps céleste sous le pointeur, ou null. */
@@ -48,6 +57,16 @@ export default class Selection {
     const meshes = this.world.bodies.map((body) => body.mesh)
     const [hit] = this.raycaster.intersectObjects(meshes, false)
     return hit ? hit.object.userData.body : null
+  }
+
+  /** Corps mis en évidence : survolé dans la scène, sur son nom ou dans la liste (EF14.4). */
+  hover(body) {
+    this.hovered = body
+  }
+
+  /** Fin du survol de ce corps, sauf si un autre a déjà pris sa place. */
+  unhover(body) {
+    if (this.hovered === body) this.hovered = null
   }
 
   select(body) {
@@ -68,6 +87,7 @@ export default class Selection {
 
   /** À appeler après la mise à jour des positions : la caméra suit le déplacement du corps. */
   update() {
+    this.updateHover()
     if (!this.selected) return
     const position = this.selected.position
     // Pendant une transition, la caméra rejoint elle-même la position actuelle du corps
@@ -79,9 +99,17 @@ export default class Selection {
     this.previousPosition.copy(position)
   }
 
+  /** Recalculé à chaque image : un corps peut passer sous une souris immobile, ou en partir. */
+  updateHover() {
+    if (!this.mouse) return
+    this.hover(this.pick(this.mouse))
+    this.canvas.style.cursor = this.hovered ? 'pointer' : ''
+  }
+
   destroy() {
     this.canvas.removeEventListener('pointerdown', this.onPointerDown)
     this.canvas.removeEventListener('pointerup', this.onPointerUp)
     this.canvas.removeEventListener('pointermove', this.onPointerMove)
+    this.canvas.removeEventListener('pointerleave', this.onPointerLeave)
   }
 }

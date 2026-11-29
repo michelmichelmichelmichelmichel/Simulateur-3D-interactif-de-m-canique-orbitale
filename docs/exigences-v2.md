@@ -58,12 +58,12 @@ Ce que les exigences suivantes corrigent dans l'interface actuelle :
 
 | Id | Sous-exigence | Priorité | Critère d'acceptation | Vérification | État |
 |---|---|---|---|---|---|
-| EF14.1 | Style commun à tous les panneaux | Indispensable | Couleurs, espacements, arrondis et tailles de texte définis une seule fois (variables CSS) | Relecture de `style.css` | À faire |
-| EF14.2 | Texte lisible sur la scène | Indispensable | Contraste ≥ 4,5:1 (WCAG 2.1, niveau AA), y compris devant le Soleil | Outil de contraste de Chrome | À faire |
-| EF14.3 | Noms des corps sans chevauchement | Indispensable | En vue d'ensemble, aucun nom visible n'en recouvre un autre ; le nom du corps sélectionné est toujours affiché | Test automatique du choix des noms + contrôle | À faire |
-| EF14.4 | Corps survolé ou sélectionné mis en évidence | Souhaitable | Le nom et l'orbite du corps se distinguent des autres ; le style normal revient ensuite | Contrôle dans le navigateur | À faire |
-| EF14.5 | Écran de chargement avec progression | Souhaitable | Affiche l'avancement réel des textures ; disparaît même si une texture manque | Contrôle, une texture bloquée | À faire |
-| EF14.6 | Mode « Interface masquée » | Optionnel | Une touche masque et réaffiche tout sauf la scène | Contrôle dans le navigateur | À faire |
+| EF14.1 | Style commun à tous les panneaux | Indispensable | Couleurs, espacements, arrondis et tailles de texte définis une seule fois (variables CSS) | `tests/style.test.js` | Fait |
+| EF14.2 | Texte lisible sur la scène | Indispensable | Contraste ≥ 4,5:1 (WCAG 2.1, niveau AA), y compris devant le Soleil | `tests/style.test.js` (fond blanc et fond noir) + contrôle | Fait |
+| EF14.3 | Noms des corps sans chevauchement | Indispensable | En vue d'ensemble, aucun nom visible n'en recouvre un autre ; le nom du corps sélectionné est toujours affiché | `tests/labelLayout.test.js` + contrôle | Fait |
+| EF14.4 | Corps survolé ou sélectionné mis en évidence | Souhaitable | Le nom et l'orbite du corps se distinguent des autres ; le style normal revient ensuite | Contrôle dans le navigateur | Fait |
+| EF14.5 | Écran de chargement avec progression | Souhaitable | Affiche l'avancement réel des textures ; disparaît même si une texture manque | Contrôle, une texture bloquée | Fait |
+| EF14.6 | Mode « Interface masquée » | Optionnel | Une touche masque et réaffiche tout sauf la scène | Contrôle dans le navigateur | Fait |
 
 ### EF15 — La Lune autour de la Terre
 
@@ -153,6 +153,9 @@ Une sous-exigence correspond en général à un commit, avec ses tests.
   (jusqu'à se chevaucher pour p = 0,2) : la Lune peut alors toucher Vénus.
 - À vitesse élevée (1 mois/s, 1 an/s), la Lune fait un tour en moins d'une seconde :
   son mouvement paraîtra saccadé, comme la rotation des planètes.
+- Noms : en vue d'ensemble, ceux des petites planètes proches du Soleil sont masqués
+  faute de place (3 ou 4 noms seulement sur un téléphone). Elles restent accessibles
+  par la liste des corps.
 - Les températures, masses et gravités sont des moyennes fixes ; elles ne dépendent
   pas de la date.
 

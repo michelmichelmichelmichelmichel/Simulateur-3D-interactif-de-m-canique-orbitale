@@ -36,6 +36,16 @@ export default class BodyList {
         this.selection.select(body)
         this.setOpen(false)
       })
+      // Survol à la souris ou focus au clavier : le corps est mis en évidence dans la scène
+      button.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') this.selection.hover(body)
+      })
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) this.selection.hover(body)
+      })
+      for (const type of ['pointerleave', 'blur']) {
+        button.addEventListener(type, () => this.selection.unhover(body))
+      }
       const item = document.createElement('li')
       item.append(button)
       this.element.append(item)
@@ -49,6 +59,8 @@ export default class BodyList {
     if (!open && this.toggleButton.offsetParent && this.element.contains(document.activeElement)) {
       this.toggleButton.focus()
     }
+    // Une liste masquée n'émet pas la fin du survol
+    if (!open && this.toggleButton.offsetParent) this.selection.hover(null)
     this.element.classList.toggle('open', open)
     this.toggleButton.setAttribute('aria-expanded', String(open))
   }

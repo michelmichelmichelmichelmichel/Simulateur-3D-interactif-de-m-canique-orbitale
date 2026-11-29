@@ -302,3 +302,35 @@ du calendrier, fluidité sur carte graphique.
 
 **Reste à faire :** EF13.3 est en cours, la Lune n'existant pas encore. La liste est
 construite à partir de `world.bodies` et l'affichera d'elle-même.
+
+### EF14 — Interface plus agréable à regarder
+**Demande :** « implémente EF14 maintenant » (6 sous-exigences).
+
+**Choix de l'IA :**
+- *Style commun* : `src/tokens.css` définit couleurs, espacements, arrondis et tailles de
+  texte ; `style.css` n'utilise que ces variables, et lil-gui les reprend.
+- *Contraste* : calculé par un test avec la formule du WCAG, sur un fond blanc (plus clair
+  que le Soleil) et un fond noir, plutôt que relevé à la main. Les noms ont maintenant un
+  fond sombre.
+- *Noms* : algorithme glouton (`World/labelLayout.js`, fonction pure). Priorité au corps
+  sélectionné, puis survolé, puis aux plus gros. Une marge plus grande pour les noms masqués
+  évite qu'ils clignotent.
+- *Mise en évidence* : nom et orbite, au survol de la sphère, du nom ou de la liste, et à
+  la sélection. Le survol est recalculé à chaque image, car un corps peut quitter une
+  souris immobile.
+- *Chargement* : barre de progression réelle.
+- *Interface masquée* : touche M ; Échap la fait aussi revenir.
+
+**Vérification changée par l'IA :** EF14.1 et EF14.2 prévoyaient une relecture et l'outil de
+Chrome ; un test automatique les remplace (les critères sont inchangés).
+
+**Défaut corrigé au passage :** le bouton « Remonter le temps » activé devenait peu lisible
+au survol (texte sombre sur fond sombre).
+
+**Faux négatif :** un contrôle de l'écran de chargement a échoué parce qu'il était fait
+pendant le fondu ; refait image par image, il confirme que l'écran se retire même avec une
+texture bloquée.
+
+**Vérifié dans Chrome (rendu logiciel) :** noms sans recouvrement dans les 5 modes
+d'échelle et sur 3 tailles d'écran, temps en marche compris ; les contrôles d'EF13 ont
+été rejoués sans régression. **Non vérifié :** vrai téléphone, Firefox, Edge.

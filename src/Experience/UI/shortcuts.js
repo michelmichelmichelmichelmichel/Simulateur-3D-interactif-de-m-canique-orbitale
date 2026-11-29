@@ -12,7 +12,8 @@ export const SHORTCUTS = [
   { action: 'reverse', letters: ['r'], keys: 'R', label: 'Inverser le sens du temps' },
   { action: 'today', letters: ['t'], keys: 'T', label: "Revenir à aujourd'hui" },
   { action: 'overview', letters: ['v'], keys: 'V', label: "Vue d'ensemble" },
-  { action: 'release', codes: ['Escape'], keys: 'Échap', label: 'Libérer la caméra' },
+  { action: 'hide', letters: ['m'], keys: 'M', label: "Masquer ou réafficher l'interface" },
+  { action: 'release', codes: ['Escape'], keys: 'Échap', label: "Libérer la caméra, ou réafficher l'interface" },
   {
     action: 'body',
     codes: Array.from({ length: 9 }, (_, i) => `Digit${i}`),

@@ -7,6 +7,8 @@ import { eclipticToScene, eclipticMatrixToScene, planetRadius } from './scale.js
 const ORBIT_SEGMENTS = 256
 // Les éléments orbitaux évoluent lentement : on ne recalcule l'ellipse qu'une fois par an simulé
 const ORBIT_REFRESH_DAYS = 365
+const ORBIT_OPACITY = 0.35
+const ORBIT_HIGHLIGHT_OPACITY = 1
 
 const poleMatrix = new THREE.Matrix4()
 
@@ -48,7 +50,7 @@ export default class Planet {
     )
     this.orbit = new THREE.Line(
       orbitGeometry,
-      new THREE.LineBasicMaterial({ color: data.color, transparent: true, opacity: 0.35 }),
+      new THREE.LineBasicMaterial({ color: data.color, transparent: true, opacity: ORBIT_OPACITY }),
     )
     this.scene.add(this.orbit)
 
@@ -131,6 +133,11 @@ export default class Planet {
     if (this.display.rotation) this.mesh.rotation.y = rotationAngles(this.key, jd).W % (2 * Math.PI)
 
     if (Math.abs(jd - this.orbitJd) > ORBIT_REFRESH_DAYS) this.updateOrbit(jd)
+  }
+
+  /** Orbite plus visible quand le corps est survolé ou sélectionné (EF14.4). */
+  setHighlighted(highlighted) {
+    this.orbit.material.opacity = highlighted ? ORBIT_HIGHLIGHT_OPACITY : ORBIT_OPACITY
   }
 
   /** À appeler quand le mode d'échelle change. */

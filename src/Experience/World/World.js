@@ -54,12 +54,18 @@ export default class World {
     if (!this.ready) return
     this.sun.applyScale()
     for (const planet of this.planets) planet.applyScale(this.clock.jd)
-    this.labels.update()
   }
 
   update() {
     if (!this.ready) return
     for (const planet of this.planets) planet.update(this.clock.jd)
+  }
+
+  /** Noms et mise en évidence : après la caméra, une fois la vue de l'image connue. */
+  updateLabels() {
+    if (!this.ready) return
+    const { selected, hovered } = this.experience.selection
+    for (const planet of this.planets) planet.setHighlighted(planet === selected || planet === hovered)
     this.labels.update()
   }
 

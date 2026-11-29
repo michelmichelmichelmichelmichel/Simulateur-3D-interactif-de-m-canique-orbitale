@@ -64,8 +64,8 @@ pour la table 1800–2050. Nous les avons repris tels quels.
   repéré (Greenwich au centre) ; pour les autres, la face visible à une date
   donnée n'est pas garantie. Aux vitesses élevées (1 mois/s, 1 an/s), la rotation
   est trop rapide pour l'affichage et paraît saccadée (effet stroboscopique).
-- Noms des planètes : en vue d'ensemble, ceux du Soleil, de Mercure, de Vénus et
-  de la Terre se chevauchent (planètes proches à l'écran).
+- Noms des planètes : en vue d'ensemble, ceux qui en recouvriraient un autre sont
+  masqués (EF14.3).
 - Les anneaux de Saturne ne projettent pas d'ombre et n'en reçoivent pas.
 - Terre : l'épaisseur de l'atmosphère est exagérée (5 % du rayon au lieu d'environ
   1,6 %), les nuages ne sont pas représentés et les lumières des villes sont les
