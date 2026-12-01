@@ -1,3 +1,6 @@
+/** La Lune (rayon moyen : 1737,4 km, NASA Moon Fact Sheet ; voir MOON_RADIUS dans scale.js). */
+export const MOON_DATA = { label: 'Lune', radiusKm: 1737.4, color: '#b8b8b8', texture: 'moonTexture' }
+
 /**
  * Données d'affichage des planètes.
  * Rayons moyens : NASA Planetary Fact Sheet

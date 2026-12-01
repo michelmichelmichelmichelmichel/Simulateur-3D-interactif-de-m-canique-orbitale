@@ -1,18 +1,21 @@
 import * as THREE from 'three'
 import Experience from '../Experience.js'
 import { SUN_RADIUS, sunRadius } from './scale.js'
+import { liveLines } from '../UI/infoSheet.js'
 
 export default class Sun {
   constructor() {
     this.experience = new Experience()
     this.scene = this.experience.scene
+    this.key = 'sun'
     this.label = 'Soleil'
+    this.color = '#ffcc33'
 
     const texture = this.experience.resources.items.sunTexture
     this.mesh = new THREE.Mesh(
       new THREE.SphereGeometry(SUN_RADIUS, 64, 32),
       // MeshBasicMaterial : le Soleil émet sa propre lumière, il n'est pas éclairé
-      new THREE.MeshBasicMaterial(texture ? { map: texture } : { color: '#ffcc33' }),
+      new THREE.MeshBasicMaterial(texture ? { map: texture } : { color: this.color }),
     )
     this.mesh.userData.body = this
     this.scene.add(this.mesh)
@@ -32,8 +35,9 @@ export default class Sun {
     this.mesh.scale.setScalar(this.radius / SUN_RADIUS)
   }
 
+  /** Lignes « En direct » de la fiche. */
   getInfo() {
-    return ['Centre du repère héliocentrique']
+    return liveLines(this.key, this.experience.clock.jd)
   }
 
   destroy() {

@@ -88,6 +88,26 @@ export function planetRadius(radiusKm) {
   return 0.6 * Math.sqrt(radiusKm / 6371)
 }
 
+/** Rayon affiché de l'atmosphère de la Terre, exagéré (voir Earth.js), en rayons terrestres. */
+export const ATMOSPHERE_RADIUS_RATIO = 1.05
+
+/**
+ * La Lune (EF15.3). Sa taille suit le rapport RÉEL avec la Terre (1737,4 / 6371 km, NASA),
+ * et non la racine carrée utilisée pour les planètes. Sa distance à la Terre n'est pas à
+ * l'échelle : elle devrait être de 60 rayons terrestres, soit trois fois l'orbite de la
+ * Terre en mode « Lisible ». On garde la direction et les variations relatives entre
+ * périgée et apogée ; la distance affichée est la même dans tous les modes d'échelle.
+ */
+export const MOON_RADIUS = planetRadius(6371) * (1737.4 / 6371)
+const MOON_MEAN_DISTANCE_KM = 384400
+const MOON_SCENE_DISTANCE = 0.88
+
+/** Position géocentrique (km, écliptique) → décalage dans la scène par rapport à la Terre. */
+export function moonToScene({ x, y, z }) {
+  const k = MOON_SCENE_DISTANCE / MOON_MEAN_DISTANCE_KM
+  return { x: x * k, y: z * k, z: -y * k }
+}
+
 /**
  * Exprime dans la scène une matrice de rotation 3 × 3 (tableau de lignes) définie dans
  * le repère écliptique : S · R · Sᵀ, où S est la rotation (x, y, z) → (x, z, −y)

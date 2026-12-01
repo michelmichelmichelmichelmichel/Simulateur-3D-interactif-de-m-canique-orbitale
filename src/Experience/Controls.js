@@ -1,11 +1,12 @@
 import GUI from 'lil-gui'
 import Experience from './Experience.js'
 import { SPEEDS } from './Utils/SimulationClock.js'
+import { formatDateInput, parseDateInput } from './Utils/dateInput.js'
 import { SCALE_MODES } from './World/scale.js'
 
 /**
- * Panneau de commandes (lil-gui), toujours visible :
- * - « Temps » : vitesse, sens, pause (barre d'espace), saut à une date ;
+ * Panneau de réglages (lil-gui), fermé par défaut :
+ * - « Temps » : vitesse, sens, pause, saut à une date (aussi dans la barre de temps) ;
  * - « Échelle » : mode d'affichage des distances ;
  * - « Affichage » : noms des corps, rotation des planètes sur elles-mêmes.
  */
@@ -15,40 +16,30 @@ export default class Controls {
     this.clock = this.experience.clock
     this.scale = this.experience.scale
 
-    this.gui = new GUI({ title: 'Commandes' })
+    this.gui = new GUI({ title: 'Réglages', width: 340 })
     this.setTimeFolder()
     this.setScaleFolder()
     this.setDisplayFolder()
-
-    this.onKeyDown = (event) => {
-      if (event.code !== 'Space' || event.target.tagName === 'INPUT') return
-      event.preventDefault()
-      this.clock.paused = !this.clock.paused
-      this.gui.controllersRecursive().forEach((controller) => controller.updateDisplay())
-    }
-    window.addEventListener('keydown', this.onKeyDown)
+    this.gui.close()
   }
 
   setTimeFolder() {
     const folder = this.gui.addFolder('Temps')
     const params = {
-      speed: '1 jour / s',
-      goTo: this.clock.date.toISOString().slice(0, 10),
+      goTo: formatDateInput(this.clock.date),
       today: () => this.clock.setDate(new Date()),
     }
 
-    folder
-      .add(params, 'speed', Object.keys(SPEEDS))
-      .name('Vitesse')
-      .onChange((label) => (this.clock.daysPerSecond = SPEEDS[label]))
-    folder.add(this.clock, 'reversed').name('Remonter le temps')
-    folder.add(this.clock, 'paused').name('Pause (espace)')
+    // listen() : affiche aussi les changements venus de la barre de temps ou du clavier
+    folder.add(this.clock, 'daysPerSecond', SPEEDS).name('Vitesse').listen()
+    folder.add(this.clock, 'reversed').name('Remonter le temps').listen()
+    folder.add(this.clock, 'paused').name('Pause (espace)').listen()
     folder
       .add(params, 'goTo')
       .name('Aller au (AAAA-MM-JJ)')
       .onFinishChange((value) => {
-        const date = new Date(`${value}T00:00:00Z`)
-        if (!Number.isNaN(date.getTime())) this.clock.setDate(date)
+        const date = parseDateInput(value)
+        if (date) this.clock.setDate(date)
       })
     folder.add(params, 'today').name("Revenir à aujourd'hui")
   }
@@ -94,7 +85,6 @@ export default class Controls {
   }
 
   destroy() {
-    window.removeEventListener('keydown', this.onKeyDown)
     this.gui.destroy()
   }
 }

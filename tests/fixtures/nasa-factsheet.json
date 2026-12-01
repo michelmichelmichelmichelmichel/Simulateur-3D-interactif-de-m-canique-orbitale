@@ -1,0 +1,134 @@
+{
+  "source": "NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/)",
+  "fetchedAt": "2026-12-01T21:04:47.889Z",
+  "units": "masse : 10^24 kg ; gravité : m/s² ; température : °C (Soleil : K) ; demi-grand axe : 10^6 km ; période : jours ; angles : degrés",
+  "lastUpdated": {
+    "table": "13 November 2026",
+    "mercury": "11 January 2024",
+    "venus": "11 January 2024",
+    "earth": "15 November 2024",
+    "moon": "11 January 2024",
+    "mars": "19 May 2025",
+    "jupiter": "2 October 2024",
+    "saturn": "18 March 2025",
+    "uranus": "2 October 2024",
+    "neptune": "3 October 2024",
+    "sun": "9 May 2024"
+  },
+  "bodies": {
+    "mercury": {
+      "mass24": 0.33,
+      "gravity": 3.7,
+      "temperatureC": 167,
+      "moons": 0,
+      "semiMajorAxis6Km": 57.9,
+      "tropicalPeriodDays": 88,
+      "inclinationDeg": 7,
+      "eccentricity": 0.206,
+      "meanRadiusKm": 2439.7,
+      "siderealPeriodDays": 87.969
+    },
+    "venus": {
+      "mass24": 4.87,
+      "gravity": 8.9,
+      "temperatureC": 464,
+      "moons": 0,
+      "semiMajorAxis6Km": 108.2,
+      "tropicalPeriodDays": 224.7,
+      "inclinationDeg": 3.4,
+      "eccentricity": 0.007,
+      "meanRadiusKm": 6051.8,
+      "siderealPeriodDays": 224.701
+    },
+    "earth": {
+      "mass24": 5.97,
+      "gravity": 9.8,
+      "temperatureC": 15,
+      "moons": 1,
+      "semiMajorAxis6Km": 149.6,
+      "tropicalPeriodDays": 365.2,
+      "inclinationDeg": 0,
+      "eccentricity": 0.017,
+      "meanRadiusKm": 6371,
+      "siderealPeriodDays": 365.256
+    },
+    "moon": {
+      "mass24": 0.073,
+      "gravity": 1.6,
+      "temperatureC": -20,
+      "moons": 0,
+      "semiMajorAxis6Km": 0.3844,
+      "tropicalPeriodDays": 27.3,
+      "inclinationDeg": 5.145,
+      "eccentricity": 0.0549,
+      "meanRadiusKm": 1737.4,
+      "siderealPeriodDays": 27.3217
+    },
+    "mars": {
+      "mass24": 0.642,
+      "gravity": 3.7,
+      "temperatureC": -65,
+      "moons": 2,
+      "semiMajorAxis6Km": 228,
+      "tropicalPeriodDays": 687,
+      "inclinationDeg": 1.8,
+      "eccentricity": 0.094,
+      "meanRadiusKm": 3389.5,
+      "siderealPeriodDays": 686.98
+    },
+    "jupiter": {
+      "mass24": 1898,
+      "gravity": 23.1,
+      "temperatureC": -110,
+      "moons": 95,
+      "semiMajorAxis6Km": 778.5,
+      "tropicalPeriodDays": 4331,
+      "inclinationDeg": 1.3,
+      "eccentricity": 0.049,
+      "meanRadiusKm": 69911,
+      "siderealPeriodDays": 4332.589
+    },
+    "saturn": {
+      "mass24": 568,
+      "gravity": 9,
+      "temperatureC": -140,
+      "moons": 274,
+      "semiMajorAxis6Km": 1432,
+      "tropicalPeriodDays": 10747,
+      "inclinationDeg": 2.5,
+      "eccentricity": 0.052,
+      "meanRadiusKm": 58232,
+      "siderealPeriodDays": 10755.699
+    },
+    "uranus": {
+      "mass24": 86.8,
+      "gravity": 8.7,
+      "temperatureC": -195,
+      "moons": 28,
+      "semiMajorAxis6Km": 2867,
+      "tropicalPeriodDays": 30589,
+      "inclinationDeg": 0.8,
+      "eccentricity": 0.047,
+      "meanRadiusKm": 25362,
+      "siderealPeriodDays": 30685.4
+    },
+    "neptune": {
+      "mass24": 102,
+      "gravity": 11,
+      "temperatureC": -200,
+      "moons": 16,
+      "semiMajorAxis6Km": 4515,
+      "tropicalPeriodDays": 59800,
+      "inclinationDeg": 1.8,
+      "eccentricity": 0.01,
+      "meanRadiusKm": 24622,
+      "siderealPeriodDays": 60189.018
+    },
+    "sun": {
+      "meanRadiusKm": 695700,
+      "mass24": 1988400,
+      "gravity": 274,
+      "effectiveTemperatureK": 5772
+    }
+  }
+}

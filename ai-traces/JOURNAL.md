@@ -249,3 +249,218 @@ source reste citable et la limite est documentée dans `docs/exigences.md`).
 nuit ; modes « Lisible » et « Réelle » ; matériau de secours si la texture de nuit
 manque ; 21 appels de dessin en vue d'ensemble ; aucune erreur de shader.
 **Non vérifié :** fluidité (ENF4) sur carte graphique, Firefox et Edge.
+
+### Exigences de la version 2 (interface, Lune, fiches)
+**Demande :** une nouvelle page d'exigences découpée en sous-exigences : interface plus
+facile à manipuler et à regarder, Lune, plus d'informations sur les planètes.
+
+**Proposition de l'IA :** `docs/exigences-v2.md`, EF13 à EF16 en 29 sous-exigences, avec
+priorités, critères mesurables et ordre de réalisation, rédigées avant le développement.
+L'IA a calculé la place disponible entre la Terre et Vénus : la taille de la Lune suit le
+rapport réel avec la Terre, car la règle des planètes la ferait toucher Vénus en mode
+« Lisible ».
+
+**Décisions du groupe :**
+- priorités et seuils validés ;
+- panneau lil-gui gardé pour l'instant (recommandation de l'IA écartée : elle proposait de
+  le réserver au mode `#debug`) ;
+- éclipses abandonnées (28 sous-exigences restantes).
+
+**À vérifier par le groupe :** les valeurs citées de mémoire par l'IA (Meeus, évection,
+librations).
+
+### EF13 — Interface plus facile à manipuler
+**Demande :** « Implémente EF13 » (8 sous-exigences).
+
+**Choix de l'IA :**
+- `src/Experience/UI/` : barre de temps, liste des corps, aide et raccourcis. Le HTML est
+  dans `index.html`. L'interface ne garde aucun état : elle relit l'horloge et la
+  sélection à chaque image, ce qui la garde synchronisée avec lil-gui et le clavier.
+- `Utils/cameraMotion.js` : transition de 1 s et cadrage, sans Three.js (testables). La
+  transition vise la position *actuelle* du corps, elle arrive donc sur lui même si le
+  temps s'écoule. L'angle de vue est conservé.
+- Calendrier : le champ date natif du navigateur, sans bibliothèque.
+- Raccourcis : une seule table sert à reconnaître les touches et à remplir l'aide.
+  Raccourcis ajoutés par l'IA, non demandés en détail : flèches, R, T, V, H et 0 à 8.
+- lil-gui gardé (décision du groupe), renommé « Réglages », fermé par défaut et élargi.
+
+**Changements d'autres parties :**
+- le cadrage de la vue d'ensemble était fixé à 2,1 fois le rayon du système, trop peu
+  vu de dessus ou sur un écran étroit : la distance est maintenant calculée ;
+- caméra plus reculable (2400) et étoiles plus lointaines (3000 à 3600) en conséquence ;
+- Échap et Espace sont gérés par `UI.js` (avant : `Selection.js` et `Controls.js`) ;
+- lil-gui refuse maintenant les dates impossibles (30 février).
+
+**Défauts trouvés par l'IA en contrôlant dans Chrome, puis corrigés :** sur tablette, les
+réglages ouverts recouvraient la fiche ; sur téléphone en paysage, la fiche cachait la
+planète et le titre des réglages s'écrasait.
+
+**Vérifié dans Chrome (rendu logiciel, clics et touches simulés) :** toutes les
+sous-exigences ; écrans de 360 × 640, 640 × 360, 768 × 1024, 844 × 390 et 1280 × 800 ;
+21 appels de dessin. **Non vérifié :** vrai téléphone, Firefox, Edge, aspect de la fenêtre
+du calendrier, fluidité sur carte graphique.
+
+**Reste à faire :** EF13.3 est en cours, la Lune n'existant pas encore. La liste est
+construite à partir de `world.bodies` et l'affichera d'elle-même.
+
+### EF14 — Interface plus agréable à regarder
+**Demande :** « implémente EF14 maintenant » (6 sous-exigences).
+
+**Choix de l'IA :**
+- *Style commun* : `src/tokens.css` définit couleurs, espacements, arrondis et tailles de
+  texte ; `style.css` n'utilise que ces variables, et lil-gui les reprend.
+- *Contraste* : calculé par un test avec la formule du WCAG, sur un fond blanc (plus clair
+  que le Soleil) et un fond noir, plutôt que relevé à la main. Les noms ont maintenant un
+  fond sombre.
+- *Noms* : algorithme glouton (`World/labelLayout.js`, fonction pure). Priorité au corps
+  sélectionné, puis survolé, puis aux plus gros. Une marge plus grande pour les noms masqués
+  évite qu'ils clignotent.
+- *Mise en évidence* : nom et orbite, au survol de la sphère, du nom ou de la liste, et à
+  la sélection. Le survol est recalculé à chaque image, car un corps peut quitter une
+  souris immobile.
+- *Chargement* : barre de progression réelle.
+- *Interface masquée* : touche M ; Échap la fait aussi revenir.
+
+**Vérification changée par l'IA :** EF14.1 et EF14.2 prévoyaient une relecture et l'outil de
+Chrome ; un test automatique les remplace (les critères sont inchangés).
+
+**Défaut corrigé au passage :** le bouton « Remonter le temps » activé devenait peu lisible
+au survol (texte sombre sur fond sombre).
+
+**Faux négatif :** un contrôle de l'écran de chargement a échoué parce qu'il était fait
+pendant le fondu ; refait image par image, il confirme que l'écran se retire même avec une
+texture bloquée.
+
+**Vérifié dans Chrome (rendu logiciel) :** noms sans recouvrement dans les 5 modes
+d'échelle et sur 3 tailles d'écran, temps en marche compris ; les contrôles d'EF13 ont
+été rejoués sans régression. **Non vérifié :** vrai téléphone, Firefox, Edge.
+
+### EF15 — La Lune autour de la Terre
+**Demande :** « Effectue EF15 maintenant » (7 sous-exigences).
+
+**Choix de l'IA :**
+- `src/physics/moon.js` : théorie de Meeus tronquée (fonctions pures), phase et orbite.
+- `rotation.js` : la Lune est ajoutée au modèle UAI déjà utilisé, avec ses termes
+  périodiques d'au moins 0,02°.
+- Taille : rapport réel avec la Terre. Distance : 0,88 unité en moyenne dans tous les
+  modes, avec les variations réelles entre périgée et apogée.
+- Phase : éclairage calculé avec la vraie direction du Soleil. Avec le Soleil affiché,
+  l'erreur atteindrait environ 4°, la distance Terre–Lune étant exagérée.
+- La Lune est placée sous la Terre dans la liste ; raccourci L. Les raccourcis 0 à 8
+  ne changent pas.
+
+**Données écrites de mémoire par l'IA, puis validées :** les coefficients de Meeus et de l'UAI
+ont été écrits de mémoire. JPL Horizons, source indépendante, les confirme : 0,023° en
+direction, 0,012 % en distance, 0,03° sur l'orientation. Les dates des phases de 2024
+utilisées dans les tests sont aussi citées de mémoire (USNO) ; elles concordent avec le
+calcul, mais **le groupe doit les vérifier à la source**, ainsi que les références au livre.
+
+**Défaut trouvé au contrôle visuel :** en suivant la Lune, la Terre la cachait entièrement
+15 % du mois. La caméra se place maintenant au moins à 50° au-dessus du plan de l'orbite :
+0 % après correction. Une partie du disque peut encore être frôlée par la Terre.
+
+**Faux problèmes :** un test trop lent quand la machine était chargée (allégé), et des
+contrôles qui visaient la 5ᵉ ligne de la liste, devenue la Lune.
+
+**Vérifié dans Chrome (rendu logiciel) :** face visible et quatre phases vues de la Terre,
+suivi dans les 5 modes d'échelle et temps en marche, clic, liste, raccourci, mobile, texture
+manquante, 23 appels de dessin ; contrôles d'EF13 et EF14 rejoués sans régression.
+**Non vérifié :** vrai téléphone, Firefox, Edge, fluidité sur carte graphique.
+
+### Tests unitaires, d'intégration, de performance et de sécurité
+**Demande :** des tests pertinents, « quitte à ce qu'ils soient contraires » à ce que l'IA a
+implémenté.
+
+**Méthode de l'IA :** les tests sont écrits d'après les critères des exigences, JPL Horizons,
+le WCAG et l'OWASP, et non d'après le code. `src/` n'a pas été modifié ; les tests qui
+échouent restent en échec. Dépendances de développement ajoutées : Playwright et la
+couverture de Vitest. Nouvel échantillon de 62 dates au hasard (`horizons-random.json`) :
+les 10 dates d'origine ne couvraient pas 1800–1850.
+
+**Résultat :** 10 défauts ou désaccords trouvés dans le travail de l'IA, détaillés dans
+`docs/evaluation.md`, dont une contradiction entre EF12 et EF14.3 que l'IA avait créée sans
+la signaler comme telle.
+
+**Erreurs de l'IA pendant ce travail :**
+- première mesure de fluidité fausse (59,9 images/s sur un contexte WebGL perdu) : repérée
+  grâce au nom de la carte graphique, configuration corrigée, garde-fous ajoutés ;
+- un test faux (Espace sur le bouton « Fermer » de l'aide), corrigé ;
+- deux tests retirés, car portant sur des cas qu'un utilisateur ne peut pas provoquer ;
+- deux bugs injectés non détectés au premier passage : tests renforcés.
+
+**Décisions attendues du groupe :** quels défauts corriger, et comment trancher entre EF12 et
+EF14.3.
+
+### Correction des trois défauts prioritaires
+**Demande :** « Corrige les prioritaires ».
+
+**Corrections (IA), sans modifier les tests qui les avaient révélés :**
+- *Fiche* (`Hud.js`) : éléments créés avec `textContent` ; plus aucun `innerHTML`.
+- *Chargement* (`Resources.js`) : on renonce aux textures manquantes après 10 s sans recevoir
+  **aucun octet** d'aucune texture. Un délai fixe par texture aurait coupé les connexions
+  lentes mais actives. Coût mesuré avant/après : environ 30 ms.
+- *Caméra* : quand l'utilisateur interrompt une transition, le point visé rejoint le corps
+  suivi en 0,15 s ; la position de la caméra reste celle choisie par l'utilisateur.
+
+Nouveaux tests : chargement avec un réseau simulé (lent, muet, interrompu, 404, fermé en
+cours de route) et recentrage. **Défaut d'un test de l'IA corrigé :** le poids du chargement
+comptait aussi les `blob:`, relus en mémoire, depuis le passage à `fetch`.
+
+Les autres défauts restent ouverts.
+
+### Correction de tous les tests encore en échec
+**Demande :** « corrige le programme pour respecter les tests » (01/12/2026).
+
+**Corrections (IA), sans modifier les tests existants :**
+- *Clavier* : un événement sans `key` est ignoré.
+- *Horloge* : deux tests semblaient se contredire (une image de 10 s doit être limitée, une
+  image de 500 ms comptée en entier). Jusqu'à 1 s, une image est lente et compte en entier ;
+  au-delà, l'onglet était en arrière-plan. Le seuil de 1 s est un choix de l'IA.
+- *Temps réel* : sommation compensée de Kahan. Une date julienne n'est connue qu'à 40 µs, trop
+  grossier pour des images de 6,9 ms.
+- *Noms* (EF12 et EF14.3) : **l'IA a tranché la contradiction qu'elle avait signalée** en
+  respectant les deux critères : un nom gêné monte, relié par un trait, au lieu d'être masqué.
+  **Le groupe doit valider cet aspect.**
+- *CSP* : déclarée dans `index.html`, vérifiée en production (tous les tests en navigateur) et
+  au chargement du serveur de développement, dont la connexion de rechargement à chaud, dans
+  Chrome et Firefox.
+- *Textures* : JPEG recompressés ; crédit du README corrigé, la licence CC BY imposant de
+  signaler les modifications. Les originaux sont dans l'historique Git.
+- *Node* : README et `engines` (22.13 ou plus, imposé par ESLint).
+- *`npm audit`* : une faille de `cross-spawn`, publiée depuis la dernière évaluation, faisait
+  échouer `test:security`. Version 7.1.2 relue (différences, mainteneur, aucun script
+  d'installation) puis installée.
+
+**Défauts de l'IA repérés en cours de route :**
+- premières textures en JPEG progressif : chargement passé de 0,48 à 0,68 s. Comparaison
+  mesurée, retour au JPEG séquentiel, chargement inchangé ;
+- un nom décalé aurait fui la souris en reprenant sa place au survol : évité avant le premier
+  essai, et un test le vérifie (il échoue si on retire la protection).
+
+**Non vérifié :** suites sous Node 22 (la machine a Node 20.19, sous lequel Vitest plante en
+affichant un échec), vrai téléphone, Edge.
+
+### EF16 — Fiches d'information plus complètes
+**Demande :** « mets les exigences 16 ensuite » (01/12/2026, 7 sous-exigences).
+
+**Choix de l'IA :**
+- `src/physics/orbit.js` (calcul pur), `src/data/factsheet.js` (valeurs et textes) et
+  `UI/infoSheet.js` (mise en forme) ; `Hud.js` ne fait plus qu'afficher.
+- Valeurs **lues à la source** et non écrites de mémoire : `scripts/fetch-factsheet.mjs` les
+  enregistre dans `tests/fixtures/`, et un test compare chaque valeur affichée.
+- Textes écrits d'après les pages NASA Science, relues le 01/12/2026. Un fait écarté : ces
+  pages donnent 2° pour l'axe de Mercure, alors que l'application calcule 0,0°.
+- Le message « Échap ou clic dans le vide » est remplacé par le bouton de fermeture.
+
+**Désaccords entre sources, signalés dans `exigences-v2.md` :** période tropique ou sidérale
+(0,7 % pour Neptune) ; satellites de Jupiter (95 ou 115 selon la page de la NASA).
+
+**Défauts de l'IA repérés en cours de route :**
+- fiche trop haute sur tablette, trouvée par un test existant (EF13.8) ; trop haute aussi sur
+  téléphone, où elle cachait la moitié du corps suivi (vu sur capture) ;
+- sources mal attribuées dans la première version : date de consultation affichée pour une
+  page du JPL non relue, Lune et axe de rotation sans Meeus ni l'UAI ;
+- un test de l'IA n'attendait pas l'image suivante : échec dans Firefox seulement.
+
+**Décisions attendues du groupe :** relire les dix textes (EF16.5 reste « En cours ») et
+choisir le nombre de satellites de Jupiter.

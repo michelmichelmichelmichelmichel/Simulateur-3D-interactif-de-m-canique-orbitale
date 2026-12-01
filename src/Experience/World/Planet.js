@@ -1,14 +1,15 @@
 import * as THREE from 'three'
 import Experience from '../Experience.js'
 import { heliocentricPosition, orbitPath } from '../../physics/kepler.js'
-import { poleFrame, rotationAngles, rotationPeriodHours, axialTilt } from '../../physics/rotation.js'
-import { eclipticToScene, eclipticMatrixToScene, planetRadius } from './scale.js'
+import { eclipticToScene, planetRadius } from './scale.js'
+import { orientAxis, spinAngle } from './orientation.js'
+import { liveLines } from '../UI/infoSheet.js'
 
 const ORBIT_SEGMENTS = 256
 // Les éléments orbitaux évoluent lentement : on ne recalcule l'ellipse qu'une fois par an simulé
 const ORBIT_REFRESH_DAYS = 365
-
-const poleMatrix = new THREE.Matrix4()
+export const ORBIT_OPACITY = 0.35
+export const ORBIT_HIGHLIGHT_OPACITY = 1
 
 export default class Planet {
   /**
@@ -23,6 +24,7 @@ export default class Planet {
     this.key = key
     this.index = index
     this.label = data.label
+    this.color = data.color
     this.radius = planetRadius(data.radiusKm)
 
     // Groupe positionné sur l'orbite et orienté selon l'axe de la planète (axe y local = pôle nord) ;
@@ -47,7 +49,7 @@ export default class Planet {
     )
     this.orbit = new THREE.Line(
       orbitGeometry,
-      new THREE.LineBasicMaterial({ color: data.color, transparent: true, opacity: 0.35 }),
+      new THREE.LineBasicMaterial({ color: data.color, transparent: true, opacity: ORBIT_OPACITY }),
     )
     this.scene.add(this.orbit)
 
@@ -122,14 +124,17 @@ export default class Planet {
     this.group.position.set(p.x, p.y, p.z)
 
     // Orientation de l'axe (modèle UAI), puis rotation propre d'un angle W autour de cet axe
-    const [a, b, c, d, e, f, g, h, i] = eclipticMatrixToScene(poleFrame(this.key, jd))
-    poleMatrix.set(a, b, c, 0, d, e, f, 0, g, h, i, 0, 0, 0, 0, 1)
-    this.group.quaternion.setFromRotationMatrix(poleMatrix)
+    orientAxis(this.group, this.key, jd)
     // Option « Rotation des planètes » désactivée : la planète garde sa dernière orientation
     // (l'axe reste incliné). Réactivée, elle reprend l'angle réel de la date simulée.
-    if (this.display.rotation) this.mesh.rotation.y = rotationAngles(this.key, jd).W % (2 * Math.PI)
+    if (this.display.rotation) this.mesh.rotation.y = spinAngle(this.key, jd)
 
     if (Math.abs(jd - this.orbitJd) > ORBIT_REFRESH_DAYS) this.updateOrbit(jd)
+  }
+
+  /** Orbite plus visible quand le corps est survolé ou sélectionné (EF14.4). */
+  setHighlighted(highlighted) {
+    this.orbit.material.opacity = highlighted ? ORBIT_HIGHLIGHT_OPACITY : ORBIT_OPACITY
   }
 
   /** À appeler quand le mode d'échelle change. */
@@ -138,19 +143,9 @@ export default class Planet {
     this.update(jd)
   }
 
-  /** Lignes affichées dans le panneau d'information. */
+  /** Lignes « En direct » de la fiche. */
   getInfo() {
-    const { x, y, z } = this.heliocentric
-    const hours = rotationPeriodHours(this.key)
-    const period =
-      Math.abs(hours) > 48
-        ? `${(Math.abs(hours) / 24).toFixed(1)} jours`
-        : `${Math.floor(Math.abs(hours))} h ${String(Math.round((Math.abs(hours) % 1) * 60)).padStart(2, '0')} min`
-    return [
-      `Distance au Soleil : ${Math.hypot(x, y, z).toFixed(3)} AU`,
-      `Rotation sidérale : ${period}${hours < 0 ? ' (rétrograde)' : ''}`,
-      `Inclinaison de l'axe : ${axialTilt(this.key, this.jd).toFixed(1)}°`,
-    ]
+    return liveLines(this.key, this.jd)
   }
 
   destroy() {

@@ -43,4 +43,63 @@
 
 ## 2. Performance
 
-À mesurer : FPS, draw calls (`renderer.info`), temps de chargement, sur deux machines.
+Mesures du 29/11/2026 (chargement et poids : 01/12/2026), version de production, Chrome 158 sans fenêtre, 1280 × 800, carte
+Intel UHD Graphics (CML GT2). Reproduire : `npm run test:perf`. **Une seule machine ;
+ENF4 en demande deux.**
+
+| Mesure | Résultat | Seuil |
+|---|---|---|
+| Fluidité, 30 s, modes Lisible et Réelle, fiche ouverte (ENF4, ENF14) | 59,9 images/s en médiane | ≥ 55 |
+| Appels de dessin, 5 modes × 11 vues (ENF5, ENF13) | 23 au plus | ≤ 30 |
+| Chargement en local, cache vide, médiane de 5 (ENF6) | 0,48 s | < 3 s |
+| Calcul d'une image à 1 an/s, sans le rendu | 0,4 ms en médiane, 1,1 ms à 99 % | ≤ 4 ms, ≤ 16,7 ms |
+| Même calcul, processeur ralenti 4 fois | 1,8 ms en médiane | ≤ 16,7 ms |
+| Mémoire après 20 000 images et 300 sélections | + 189 ko, aucune ressource graphique en plus | < 1 Mo |
+| Poids du premier chargement | 4,6 Mo, dont 3,9 Mo de textures (5,8 Mo avant recompression) | < 5 000 Kio (Lighthouse) |
+
+L'affichage est limité à 60 images/s par le navigateur : la marge réelle n'est pas connue.
+
+## 3. Tests
+
+| Commande | Contenu | Résultat |
+|---|---|---|
+| `npm test` | unitaires, intégration sans navigateur, sécurité statique (664) | 664 réussis |
+| `npm run test:coverage` | couverture de `src/physics/` (ENF8) | 98,8 % instructions, 92,9 % branches |
+| `npm run test:browser` | intégration dans Chrome (58) | 58 réussis |
+| `npm run test:firefox` | les mêmes dans Firefox (58) | 58 réussis |
+| `npm run test:perf` | performance (10) | 10 réussis |
+| `npm run test:security` | sécurité statique (24) et navigateur (9), `npm audit` | 33 réussis ; 0 vulnérabilité connue |
+
+Les tests sont déduits des exigences et de sources indépendantes. Ceux qui échouaient ont été
+**laissés en échec**, puis le groupe a demandé de corriger les trois défauts prioritaires, et
+enfin tous les autres (01/12/2026). Les résultats ci-dessus datent d'après ces corrections.
+Aucun test existant, seuil ou critère n'a été modifié ou retiré ; 8 tests ont été ajoutés pour
+ces corrections, puis 134 pour EF16 (dont 8 en navigateur).
+Exécutés avec Node 20.19 ; **pas encore avec Node 22**, désormais exigé.
+
+**Défauts trouvés, causes et état**
+
+| Test | Cause | Gravité | État |
+|---|---|---|---|
+| XSS dans la fiche ; `innerHTML` interdit (2 tests) | `Hud.js` écrit du HTML non échappé. Non exploitable aujourd'hui (données fixes), mais EF16 va y ajouter des textes | Moyenne | Corrigé (`textContent`) |
+| EF14.5, texture qui ne répond jamais | Pas de délai maximal : l'écran de chargement reste affiché | Moyenne | Corrigé (10 s sans recevoir un octet) |
+| EF13.5, transition interrompue | Le corps reste « suivi » alors que la caméra vise un point vide (écart de 29 unités) | Moyenne | Corrigé (recentrage en 0,15 s) |
+| Événement clavier sans `key` (2 tests) | `findShortcut` suppose que `key` existe toujours | Faible | Corrigé (`key?.`) |
+| EF3 à 5 et 2 images/s (2 tests) | Chaque image avance d'au plus 100 ms : le temps ralentit sous 10 images/s. Choix volontaire, contraire au critère | Faible | Corrigé (une image compte en entier jusqu'à 1 s) |
+| Temps réel à 144 Hz | Dérive de 0,23 % : arrondi de la date julienne à chaque image | Faible | Corrigé (sommation de Kahan) |
+| Version de Node | Le README annonce Node 20 ; Vitest 5 demande 22.12 ou plus | Faible | Corrigé (README et `engines`) |
+| CSP absente | L'application fonctionne sous une CSP stricte, mais n'en déclare pas | Faible | Corrigé (balise `meta`) |
+| Poids du chargement | 12 textures JPEG et PNG, non recompressées | Faible | Corrigé (PSNR de 35,8 dB, la Lune, à 55,8 dB) |
+| EF12, un nom par corps | **Contradiction entre exigences** : EF14.3 masque les noms qui se recouvrent | À décider | Corrigé : les noms gênés montent au lieu d'être masqués, les deux critères tiennent |
+| `npm audit` (01/12/2026) | Faille critique publiée dans `cross-spawn` (dépendance d'ESLint, Windows seulement) | Faible ici : outil de développement | Corrigé (7.0.6 → 7.1.2) |
+
+**Pertinence des tests :** 27 bugs ont été injectés un par un dans une copie du projet
+(signes, coefficients, oublis de mise à jour…) ; tous sont détectés par `npm test`. Deux ne
+l'étaient pas au premier passage : les tests ont été renforcés.
+
+**Noms, au-delà du test** (qui ne voit que la date du jour) : 60 dates, 5 modes d'échelle et
+3 tailles d'écran en vue d'ensemble : 10 noms affichés et aucun recouvrement dans les 900 cas.
+
+**Limites :** la CSP est déclarée dans la page ; `frame-ancestors` demanderait un en-tête du
+serveur. Sous 1 image/s, le temps simulé ralentit encore. Edge et un vrai téléphone ne sont pas testés. Les événements astronomiques des
+tests (passages, éclipses, conjonction) ont été cités de mémoire par l'IA.

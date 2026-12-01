@@ -1,0 +1,109 @@
+{
+  "source": "JPL Horizons API (https://ssd.jpl.nasa.gov/api/horizons.api)",
+  "fetchedAt": "2026-11-29T21:42:53.080Z",
+  "frame": "Position géocentrique, écliptique et équinoxe moyens J2000, km, TDB ; fraction éclairée et point sub-terrestre (MOON_ME), UT",
+  "dates": [
+    "1850-06-15T00:00:00Z",
+    "1900-01-01T00:00:00Z",
+    "1950-03-21T00:00:00Z",
+    "1980-07-04T00:00:00Z",
+    "2000-01-01T12:00:00Z",
+    "2010-10-10T00:00:00Z",
+    "2020-02-29T00:00:00Z",
+    "2026-11-21T00:00:00Z",
+    "2035-05-05T00:00:00Z",
+    "2049-12-31T00:00:00Z"
+  ],
+  "moon": [
+    {
+      "jd": 2396923.5,
+      "x": -319901.1677499877,
+      "y": 181484.9383782711,
+      "z": 7119.404849452076,
+      "illuminatedPercent": 28.86454,
+      "subEarthLongitude": 4.541277,
+      "subEarthLatitude": -1.404256
+    },
+    {
+      "jd": 2415020.5,
+      "x": 24464.93173227516,
+      "y": -367508.9595490135,
+      "z": 7042.562946357473,
+      "illuminatedPercent": 0.46612,
+      "subEarthLongitude": 355.367357,
+      "subEarthLatitude": -1.427171
+    },
+    {
+      "jd": 2433361.5,
+      "x": 362200.0624531893,
+      "y": 180411.7731088055,
+      "z": 11832.62246186103,
+      "illuminatedPercent": 5.09825,
+      "subEarthLongitude": 0.405071,
+      "subEarthLatitude": -2.161698
+    },
+    {
+      "jd": 2444424.5,
+      "x": 367907.1592141401,
+      "y": -31627.73835820109,
+      "z": -18770.27527857541,
+      "illuminatedPercent": 64.9984,
+      "subEarthLongitude": 358.952159,
+      "subEarthLatitude": 3.723449
+    },
+    {
+      "jd": 2451545,
+      "x": -291608.3841877129,
+      "y": -274979.7416731504,
+      "z": 36271.19662699287,
+      "illuminatedPercent": 23.00638,
+      "subEarthLongitude": 5.025824,
+      "subEarthLatitude": -6.720739
+    },
+    {
+      "jd": 2455479.5,
+      "x": -251963.8086202634,
+      "y": -268901.4768967203,
+      "z": -24488.26972886574,
+      "illuminatedPercent": 7.0216,
+      "subEarthLongitude": 6.276271,
+      "subEarthLatitude": 4.948613
+    },
+    {
+      "jd": 2458908.5,
+      "x": 317335.5539098781,
+      "y": 247078.2906572549,
+      "z": -30127.21406667056,
+      "illuminatedPercent": 23.92268,
+      "subEarthLongitude": 355.523171,
+      "subEarthLatitude": 5.609507
+    },
+    {
+      "jd": 2461365.5,
+      "x": 371566.9951250678,
+      "y": 63836.06751158866,
+      "z": 23469.59710649128,
+      "illuminatedPercent": 83.10835,
+      "subEarthLongitude": 352.933282,
+      "subEarthLatitude": -4.630263
+    },
+    {
+      "jd": 2464452.5,
+      "x": 371380.5091182112,
+      "y": 35489.75590398664,
+      "z": -13054.39109250597,
+      "illuminatedPercent": 10.88247,
+      "subEarthLongitude": 353.220299,
+      "subEarthLatitude": 2.610746
+    },
+    {
+      "jd": 2469806.5,
+      "x": 372090.4250757248,
+      "y": 27936.67849370099,
+      "z": 27530.16353113051,
+      "illuminatedPercent": 46.02152,
+      "subEarthLongitude": 6.002234,
+      "subEarthLatitude": -5.416543
+    }
+  ]
+}

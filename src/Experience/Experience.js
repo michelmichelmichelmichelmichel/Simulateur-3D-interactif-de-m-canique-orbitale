@@ -12,6 +12,8 @@ import Controls from './Controls.js'
 import { DEFAULT_SCALE } from './World/scale.js'
 import Selection from './Selection.js'
 import Hud from './Hud.js'
+import UI from './UI/UI.js'
+import Loading from './UI/Loading.js'
 
 let instance = null
 
@@ -33,7 +35,7 @@ export default class Experience {
     this.sizes = new Sizes()
     this.time = new Time()
     this.clock = new SimulationClock()
-    // Réglages d'échelle partagés (modifiés par le panneau « Commandes »)
+    // Réglages d'échelle partagés (modifiés par le panneau « Réglages »)
     this.scale = { ...DEFAULT_SCALE }
     // Options d'affichage partagées (panneau « Affichage ») ; activées par défaut
     this.display = { labels: true, rotation: true }
@@ -45,6 +47,8 @@ export default class Experience {
     this.controls = new Controls()
     this.selection = new Selection()
     this.hud = new Hud()
+    this.ui = new UI()
+    this.loading = new Loading()
 
     this.sizes.on('resize', () => this.resize())
     this.time.on('tick', () => this.update())
@@ -56,12 +60,14 @@ export default class Experience {
   }
 
   update() {
-    // Ordre important : positions → suivi de caméra → contrôles → affichage
+    // Ordre important : positions → suivi de caméra → contrôles → noms → affichage
     this.clock.update(this.time.delta)
     this.world.update()
     this.selection.update()
     this.camera.update()
+    this.world.updateLabels()
     this.hud.update()
+    this.ui.update()
     this.renderer.update()
   }
 
@@ -74,6 +80,9 @@ export default class Experience {
     this.debug.destroy()
     this.controls.destroy()
     this.selection.destroy()
+    this.ui.destroy()
+    this.loading.destroy()
+    this.resources.destroy()
     instance = null
   }
 }
