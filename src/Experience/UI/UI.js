@@ -93,7 +93,7 @@ export default class UI {
     document.addEventListener(
       'click',
       (event) => {
-        const button = event.target.closest('button')
+        const button = event.target.closest('button, summary')
         // detail vaut 0 quand le bouton est activé au clavier
         if (button && event.detail > 0 && !this.help.open) button.blur()
       },

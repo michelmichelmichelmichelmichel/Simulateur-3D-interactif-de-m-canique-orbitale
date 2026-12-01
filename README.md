@@ -18,7 +18,7 @@ humain–IA (Claude Code) dans une activité de génie logiciel.
 
 ## Lancer le projet
 
-Prérequis : Node.js 20 ou plus récent.
+Prérequis : Node.js 22 (22.13 ou plus récent) ou 24, exigé par Vitest et ESLint.
 
 ```bash
 npm install
@@ -58,13 +58,17 @@ Ajouter `#debug` à l'URL pour afficher le panneau de réglages (lil-gui).
 - **Rayons, inclinaisons des axes et périodes de rotation (valeurs de référence
   des tests)** : NASA Planetary Fact Sheet —
   https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+- **Fiches d'information** : NASA Planetary Fact Sheet (`scripts/fetch-factsheet.mjs`) ; textes
+  rédigés d'après les pages NASA Science citées dans chaque fiche.
 - **Position de la Lune** : J. Meeus, *Astronomical Algorithms*, 2ᵉ éd., Willmann-Bell
   (1998), chapitres 47 et 48. Vérifiée contre JPL Horizons
   (`scripts/fetch-horizons-moon.mjs`).
 - **Rotation et dimensions de la Lune** : rapport UAI 2009 (ci-dessus) et NASA Moon Fact
   Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
 - **Textures** (`public/textures/`) : [Solar System Scope](https://www.solarsystemscope.com/textures/),
-  sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), non modifiées.
+  sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modification : JPEG
+  recompressés (qualité 88, couleurs sans sous-échantillonnage, Pillow 11.1), même taille en
+  pixels ; les anneaux (PNG) sont d'origine.
 - **Terre jour/nuit et atmosphère** : principe des shaders inspiré de la leçon « Earth
   Shaders » de Three.js Journey ; crépuscule nautique (12°) selon la définition de
   l'US Naval Observatory (Soleil à 12° sous l'horizon).

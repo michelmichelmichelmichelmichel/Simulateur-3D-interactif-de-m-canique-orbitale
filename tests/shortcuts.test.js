@@ -34,6 +34,8 @@ describe('elementUsesKey', () => {
   it('un bouton garde Espace, un champ ou une liste gardent toutes leurs touches', () => {
     expect(elementUsesKey('BUTTON', 'Space')).toBe(true)
     expect(elementUsesKey('BUTTON', 'ArrowRight')).toBe(false)
+    expect(elementUsesKey('SUMMARY', 'Space')).toBe(true)
+    expect(elementUsesKey('SUMMARY', 'ArrowRight')).toBe(false)
     expect(elementUsesKey('SELECT', 'ArrowRight')).toBe(true)
     expect(elementUsesKey('INPUT', 'Digit3')).toBe(true)
   })

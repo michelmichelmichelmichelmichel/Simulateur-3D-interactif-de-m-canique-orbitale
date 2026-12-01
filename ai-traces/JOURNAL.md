@@ -407,3 +407,60 @@ cours de route) et recentrage. **Défaut d'un test de l'IA corrigé :** le poids
 comptait aussi les `blob:`, relus en mémoire, depuis le passage à `fetch`.
 
 Les autres défauts restent ouverts.
+
+### Correction de tous les tests encore en échec
+**Demande :** « corrige le programme pour respecter les tests » (01/12/2026).
+
+**Corrections (IA), sans modifier les tests existants :**
+- *Clavier* : un événement sans `key` est ignoré.
+- *Horloge* : deux tests semblaient se contredire (une image de 10 s doit être limitée, une
+  image de 500 ms comptée en entier). Jusqu'à 1 s, une image est lente et compte en entier ;
+  au-delà, l'onglet était en arrière-plan. Le seuil de 1 s est un choix de l'IA.
+- *Temps réel* : sommation compensée de Kahan. Une date julienne n'est connue qu'à 40 µs, trop
+  grossier pour des images de 6,9 ms.
+- *Noms* (EF12 et EF14.3) : **l'IA a tranché la contradiction qu'elle avait signalée** en
+  respectant les deux critères : un nom gêné monte, relié par un trait, au lieu d'être masqué.
+  **Le groupe doit valider cet aspect.**
+- *CSP* : déclarée dans `index.html`, vérifiée en production (tous les tests en navigateur) et
+  au chargement du serveur de développement, dont la connexion de rechargement à chaud, dans
+  Chrome et Firefox.
+- *Textures* : JPEG recompressés ; crédit du README corrigé, la licence CC BY imposant de
+  signaler les modifications. Les originaux sont dans l'historique Git.
+- *Node* : README et `engines` (22.13 ou plus, imposé par ESLint).
+- *`npm audit`* : une faille de `cross-spawn`, publiée depuis la dernière évaluation, faisait
+  échouer `test:security`. Version 7.1.2 relue (différences, mainteneur, aucun script
+  d'installation) puis installée.
+
+**Défauts de l'IA repérés en cours de route :**
+- premières textures en JPEG progressif : chargement passé de 0,48 à 0,68 s. Comparaison
+  mesurée, retour au JPEG séquentiel, chargement inchangé ;
+- un nom décalé aurait fui la souris en reprenant sa place au survol : évité avant le premier
+  essai, et un test le vérifie (il échoue si on retire la protection).
+
+**Non vérifié :** suites sous Node 22 (la machine a Node 20.19, sous lequel Vitest plante en
+affichant un échec), vrai téléphone, Edge.
+
+### EF16 — Fiches d'information plus complètes
+**Demande :** « mets les exigences 16 ensuite » (01/12/2026, 7 sous-exigences).
+
+**Choix de l'IA :**
+- `src/physics/orbit.js` (calcul pur), `src/data/factsheet.js` (valeurs et textes) et
+  `UI/infoSheet.js` (mise en forme) ; `Hud.js` ne fait plus qu'afficher.
+- Valeurs **lues à la source** et non écrites de mémoire : `scripts/fetch-factsheet.mjs` les
+  enregistre dans `tests/fixtures/`, et un test compare chaque valeur affichée.
+- Textes écrits d'après les pages NASA Science, relues le 01/12/2026. Un fait écarté : ces
+  pages donnent 2° pour l'axe de Mercure, alors que l'application calcule 0,0°.
+- Le message « Échap ou clic dans le vide » est remplacé par le bouton de fermeture.
+
+**Désaccords entre sources, signalés dans `exigences-v2.md` :** période tropique ou sidérale
+(0,7 % pour Neptune) ; satellites de Jupiter (95 ou 115 selon la page de la NASA).
+
+**Défauts de l'IA repérés en cours de route :**
+- fiche trop haute sur tablette, trouvée par un test existant (EF13.8) ; trop haute aussi sur
+  téléphone, où elle cachait la moitié du corps suivi (vu sur capture) ;
+- sources mal attribuées dans la première version : date de consultation affichée pour une
+  page du JPL non relue, Lune et axe de rotation sans Meeus ni l'UAI ;
+- un test de l'IA n'attendait pas l'image suivante : échec dans Firefox seulement.
+
+**Décisions attendues du groupe :** relire les dix textes (EF16.5 reste « En cours ») et
+choisir le nombre de satellites de Jupiter.

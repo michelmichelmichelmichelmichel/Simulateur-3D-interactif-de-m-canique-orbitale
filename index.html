@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Seul le code du site est exécuté. Styles en ligne : nécessaires à lil-gui ; blob: et data: : images lues en mémoire -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'"
+    />
     <title>Simulateur 3D de mécanique orbitale</title>
   </head>
   <body>
@@ -19,7 +24,7 @@
         <button type="button" class="ui-help" title="Aide et raccourcis (H)" aria-label="Aide et raccourcis">?</button>
       </nav>
       <ul class="bodies" id="bodies" aria-label="Corps célestes"></ul>
-      <div class="info hidden"></div>
+      <section class="info hidden" aria-label="Fiche d'information"></section>
       <div class="time-bar" role="group" aria-label="Temps">
         <p class="time-warning" role="status"></p>
         <div class="time-row">

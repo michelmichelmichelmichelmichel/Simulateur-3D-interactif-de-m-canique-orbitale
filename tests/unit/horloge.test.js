@@ -30,6 +30,16 @@ describe('EF3 : avance de v·t, quelle que soit la cadence', () => {
     expect(Math.abs(advance(clock, 3600, 144) * 24 - 1)).toBeLessThan(0.001)
   })
 
+  it('une image d’une seconde compte en entier ; une interruption plus longue, non', () => {
+    const slow = new SimulationClock(START)
+    const { jd } = slow
+    slow.update(1000)
+    expect(slow.jd - jd).toBeCloseTo(1, 6)
+    const interrupted = new SimulationClock(START)
+    interrupted.update(3_600_000)
+    expect(interrupted.jd - jd).toBeLessThan(0.2)
+  })
+
   it('aller puis retour ramène à la date de départ', () => {
     const clock = new SimulationClock(START)
     const jd = clock.jd

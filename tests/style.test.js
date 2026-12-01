@@ -48,6 +48,7 @@ describe('Contraste des textes (EF14.2)', () => {
     ['text', 'label'],
     ['text', 'control'],
     ['text', 'control-hover'],
+    ['accent', 'panel'],
     ['accent', 'control'],
     ['accent', 'control-hover'],
     ['on-accent', 'accent'],

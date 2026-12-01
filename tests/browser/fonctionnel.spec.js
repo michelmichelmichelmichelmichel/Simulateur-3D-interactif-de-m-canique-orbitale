@@ -272,6 +272,26 @@ test.describe('Noms (EF12, EF14.3)', () => {
     })
   }
 
+  test('EF12, EF14.3 : un nom décalé ne fuit pas la souris, et un clic sélectionne son corps', async ({ page }) => {
+    await open(page)
+    await pause(page)
+    await setDate(page, '2026-12-01')
+    await page.locator('.ui-overview').click()
+    await settle(page)
+    const raised = await read(page, (e) => e.world.labels.items.filter((i) => i.rise > 0).map((i) => i.body.label))
+    expect(raised.length).toBeGreaterThan(0)
+    for (const name of raised) {
+      const label = page.locator('.label', { hasText: name })
+      const before = await label.boundingBox()
+      await label.hover()
+      await page.waitForTimeout(150)
+      expect(await label.boundingBox()).toEqual(before)
+      expect(await read(page, (e) => e.selection.hovered?.label)).toBe(name)
+    }
+    await page.locator('.label', { hasText: raised[0] }).click()
+    expect(await selectedLabel(page)).toBe(raised[0])
+  })
+
   test('EF14.3 : le nom du corps sélectionné est affiché dès la sélection', async ({ page }) => {
     await open(page)
     await pause(page)
@@ -294,6 +314,118 @@ test.describe('Noms (EF12, EF14.3)', () => {
     await page.keyboard.press('Escape')
     await expect.poll(highlighted).toEqual([])
     expect(await page.locator('.label.is-selected').count()).toBe(0)
+  })
+})
+
+test.describe('Fiche (EF16)', () => {
+  const section = (page, title) => page.locator('.info details', { has: page.locator('summary', { hasText: title }) })
+
+  test('EF16.6 : quatre sections repliables, dont l’état est gardé d’un corps à l’autre', async ({ page }) => {
+    await open(page)
+    await pause(page)
+    await body(page, 'Mars').click()
+    expect(await page.locator('.info summary').allInnerTexts()).toEqual(['En direct', 'Présentation', 'Physique', 'Orbite'])
+    const physical = section(page, 'Physique')
+    await expect(physical).not.toHaveAttribute('open')
+    await physical.locator('summary').click()
+    await expect(physical).toHaveAttribute('open')
+    await expect(page.locator('.info')).toContainText('m/s²')
+    await section(page, 'Présentation').locator('summary').click()
+    await body(page, 'Jupiter').click()
+    await expect(page.locator('.info h2')).toHaveText('Jupiter')
+    await expect(physical).toHaveAttribute('open')
+    await expect(section(page, 'Présentation')).not.toHaveAttribute('open')
+  })
+
+  test('EF16.1, EF16.5 : chaque corps a sa fiche ; le Soleil n’a pas d’orbite', async ({ page }) => {
+    await open(page)
+    await pause(page)
+    const seen = new Set()
+    for (const name of NAMES) {
+      await body(page, name).click()
+      await expect(page.locator('.info h2')).toHaveText(name)
+      await expect(section(page, 'Orbite')).toBeVisible({ visible: name !== 'Soleil' })
+      seen.add(await page.locator('.info-presentation').innerText())
+    }
+    expect(seen.size).toBe(NAMES.length)
+  })
+
+  test('EF16.6 : le bouton ferme la fiche et libère la caméra', async ({ page }) => {
+    await open(page)
+    await body(page, 'Vénus').click()
+    await page.locator('.info-close').click()
+    expect(await selectedLabel(page)).toBeNull()
+    await expect(page.locator('.info')).toBeHidden()
+  })
+
+  test('EF16.3 : les valeurs en direct suivent la date', async ({ page }) => {
+    await open(page)
+    await pause(page)
+    await body(page, 'Mars').click()
+    const texts = []
+    for (const iso of ['2020-10-06', '2021-10-08']) {
+      await setDate(page, iso)
+      await page.waitForTimeout(150)
+      texts.push(await page.locator('.info-live').innerText())
+    }
+    // Opposition puis conjonction : Mars, près de la Terre puis derrière le Soleil
+    const distance = (text) => Number(/Distance à la Terre : ([\d,]+)/.exec(text)[1].replace(',', '.'))
+    expect(distance(texts[0])).toBeLessThan(0.5)
+    expect(distance(texts[1])).toBeGreaterThan(2.5)
+  })
+
+  test('EF16.6 : au clavier, Espace déplie une section sans mettre en pause', async ({ page }) => {
+    await open(page)
+    await page.keyboard.press('Digit4')
+    await section(page, 'Orbite').locator('summary').focus()
+    await page.keyboard.press('Space')
+    await expect(section(page, 'Orbite')).toHaveAttribute('open')
+    expect(await read(page, (e) => e.clock.paused)).toBe(false)
+  })
+
+  test('EF16.6 : après un clic sur une section, Espace met en pause', async ({ page }) => {
+    await open(page)
+    await body(page, 'Mars').click()
+    await section(page, 'Orbite').locator('summary').click()
+    await page.keyboard.press('Space')
+    await expect(section(page, 'Orbite')).toHaveAttribute('open')
+    expect(await read(page, (e) => e.clock.paused)).toBe(true)
+  })
+
+  test('EF16.6 : tout ouvert, la fiche défile sans déborder ni perdre son titre', async ({ page }) => {
+    await open(page)
+    await pause(page)
+    for (const size of [{ width: 1280, height: 800 }, { width: 360, height: 640 }]) {
+      await page.setViewportSize(size)
+      await read(page, (e) => void e.selection.select(e.world.planets[4]))
+      await settle(page)
+      const state = await page.evaluate(() => {
+        for (const details of document.querySelectorAll('.info details')) details.open = true
+        const content = document.querySelector('.info-content')
+        content.scrollTop = content.scrollHeight
+        const info = document.querySelector('.info').getBoundingClientRect()
+        const bar = document.querySelector('.time-bar').getBoundingClientRect()
+        const title = document.querySelector('.info h2').getBoundingClientRect()
+        return {
+          scrolls: content.scrollHeight > content.clientHeight && content.scrollTop > 0,
+          horizontal: content.scrollWidth > content.clientWidth,
+          aboveBar: info.bottom <= bar.top,
+          titleVisible: title.top >= info.top && title.bottom <= info.bottom,
+        }
+      })
+      expect(state).toEqual({ scrolls: true, horizontal: false, aboveBar: true, titleVisible: true })
+    }
+  })
+
+  test('EF16.7 : les sources s’ouvrent dans un nouvel onglet, sans accès à la page', async ({ page }) => {
+    await open(page)
+    await body(page, 'Terre').click()
+    // La fiche est remplie à l'image suivante
+    await expect(page.locator('.info a')).toHaveCount(5)
+    const links = await page.locator('.info a').evaluateAll((all) => all.map((a) => [a.protocol, a.target, a.rel]))
+    for (const link of links) expect(link).toEqual(['https:', '_blank', 'noopener noreferrer'])
+    await section(page, 'Physique').locator('summary').click()
+    await expect(section(page, 'Physique')).toContainText('consultée le 1er décembre 2026')
   })
 })
 

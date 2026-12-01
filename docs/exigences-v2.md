@@ -113,17 +113,31 @@ distance 0,012 % (seuil 1 %), point face à la Terre 0,03°, fraction éclairée
 
 | Id | Sous-exigence | Priorité | Critère d'acceptation | Vérification | État |
 |---|---|---|---|---|---|
-| EF16.1 | Caractéristiques physiques : type, rayon, masse, gravité, température, nombre de satellites | Indispensable | Toutes les valeurs présentes pour le Soleil, les 8 planètes et la Lune ; égales à la source citée | Test automatique (aucune donnée manquante) + relecture | À faire |
-| EF16.2 | Orbite : demi-grand axe, excentricité, inclinaison, période de révolution | Indispensable | Calculée à partir des éléments du JPL déjà utilisés ; période conforme au NASA Fact Sheet à 0,5 % près | Test automatique | À faire |
-| EF16.3 | Valeurs en direct : distances au Soleil et à la Terre, vitesse orbitale, temps de trajet de la lumière | Indispensable | Mises à jour avec la date ; vitesse conforme à JPL Horizons à 1 % près ; distance à la Terre à 1 % près, hors conjonctions où l'écart absolu doit rester < 0,01 AU | Test automatique | À faire |
-| EF16.4 | Comparaison avec la Terre (rayon, masse, gravité) | Souhaitable | Rapport affiché à côté de la valeur ; 1 pour la Terre | Test automatique | À faire |
-| EF16.5 | Présentation du corps et 2 ou 3 faits marquants | Souhaitable | 40 à 80 mots par corps, en français, avec sa source | Relecture par le groupe | À faire |
-| EF16.6 | Fiche organisée en sections repliables, avec bouton de fermeture | Indispensable | Sections Présentation, Physique, Orbite et En direct ; unités affichées ; défilement si la fiche dépasse l'écran | Contrôle dans le navigateur | À faire |
-| EF16.7 | Sources et valeurs approchées signalées dans la fiche | Souhaitable | Lien vers la source ; mention quand une valeur est une moyenne | Contrôle dans le navigateur | À faire |
+| EF16.1 | Caractéristiques physiques : type, rayon, masse, gravité, température, nombre de satellites | Indispensable | Toutes les valeurs présentes pour le Soleil, les 8 planètes et la Lune ; égales à la source citée | `tests/factsheet.test.js` (valeurs comparées à la NASA) + relecture | Fait |
+| EF16.2 | Orbite : demi-grand axe, excentricité, inclinaison, période de révolution | Indispensable | Calculée à partir des éléments du JPL déjà utilisés ; période conforme au NASA Fact Sheet à 0,5 % près | `tests/orbit.test.js` | Fait |
+| EF16.3 | Valeurs en direct : distances au Soleil et à la Terre, vitesse orbitale, temps de trajet de la lumière | Indispensable | Mises à jour avec la date ; vitesse conforme à JPL Horizons à 1 % près ; distance à la Terre à 1 % près, hors conjonctions où l'écart absolu doit rester < 0,01 AU | `tests/orbit.test.js`, 62 dates, 1800–2050 | Fait |
+| EF16.4 | Comparaison avec la Terre (rayon, masse, gravité) | Souhaitable | Rapport affiché à côté de la valeur ; 1 pour la Terre | `tests/factsheet.test.js` | Fait |
+| EF16.5 | Présentation du corps et 2 ou 3 faits marquants | Souhaitable | 40 à 80 mots par corps, en français, avec sa source | `tests/factsheet.test.js` (longueur, source) + relecture par le groupe | En cours |
+| EF16.6 | Fiche organisée en sections repliables, avec bouton de fermeture | Indispensable | Sections Présentation, Physique, Orbite et En direct ; unités affichées ; défilement si la fiche dépasse l'écran | `tests/browser/fonctionnel.spec.js` | Fait |
+| EF16.7 | Sources et valeurs approchées signalées dans la fiche | Souhaitable | Lien vers la source ; mention quand une valeur est une moyenne | `tests/factsheet.test.js` et `tests/browser/fonctionnel.spec.js` | Fait |
 
 **Source proposée :** NASA Planetary Fact Sheet
 (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), déjà utilisée par le projet.
-Le nombre de satellites évolue : la date de consultation sera indiquée.
+Le nombre de satellites évolue : la date de consultation est indiquée dans la fiche.
+
+**Précision mesurée (62 dates, JPL Horizons) :** vitesse à 0,34 % au plus (Neptune ; seuil
+1 %), distance à la Terre à 0,17 % au plus (seuil 1 %), période à 0,007 % au plus (seuil 0,5 %).
+
+**Choix techniques retenus :**
+- *Période :* période **sidérale**, tirée de la variation de la longitude moyenne. Le tableau
+  général de la NASA donne la période tropique (59 800 jours pour Neptune au lieu de
+  60 189, soit 0,7 % d'écart) ; la comparaison utilise les fiches détaillées.
+- *Vitesse :* équation des forces vives ; pour la Lune, dérivée de sa position.
+- *Lune et Soleil :* les éléments du JPL ne contiennent pas la Lune. Son orbite est celle de
+  la NASA Moon Fact Sheet, signalée comme moyenne. Le Soleil n'a pas de section Orbite.
+- *Satellites de Jupiter :* la Fact Sheet en donne 95, la page NASA Science 115. La fiche
+  affiche la première, source de l'exigence, et mentionne la seconde.
+- *Ordre des sections :* En direct en premier, car c'est la seule qui change.
 
 ## 4. Exigences non fonctionnelles
 
@@ -133,8 +147,8 @@ Le nombre de satellites évolue : la date de consultation sera indiquée.
 | ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | À mesurer |
 | ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels) |
 | ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | Atteint sur une machine (59,9 images/s) |
-| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | **Non atteint** : EF3, EF12 (voir `evaluation.md`) |
-| ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | Relecture | À mesurer |
+| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | Atteint (voir `evaluation.md`) |
+| ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | `tests/integration/architecture.test.js` + relecture | Imports : atteint. Données : dans `src/data/`, relecture à faire |
 
 ## 5. Ordre de réalisation proposé
 
@@ -157,9 +171,9 @@ Une sous-exigence correspond en général à un commit, avec ses tests.
   (jusqu'à se chevaucher pour p = 0,2) : la Lune peut alors toucher Vénus.
 - À vitesse élevée (1 mois/s, 1 an/s), la Lune fait un tour en moins d'une seconde :
   son mouvement paraîtra saccadé, comme la rotation des planètes.
-- Noms : en vue d'ensemble, ceux des petites planètes proches du Soleil sont masqués
-  faute de place (3 ou 4 noms seulement sur un téléphone). Elles restent accessibles
-  par la liste des corps.
+- Noms : en vue d'ensemble, ceux des petites planètes proches du Soleil s'empilent
+  au-dessus de lui, reliés par un trait ; un nom n'est masqué que s'il sortirait par le
+  haut de l'écran. Un nom décalé peut passer devant un autre corps.
 - Lune : sa phase est calculée avec la vraie direction du Soleil, qui diffère de quelques
   degrés de celle du Soleil affiché. Les ombres et les éclipses ne sont pas simulées.
 - Lune : sa rotation reste active même si l'option « Rotation des planètes » est

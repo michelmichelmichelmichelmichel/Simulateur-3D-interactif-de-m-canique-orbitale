@@ -44,10 +44,10 @@ dates hors de 1800–2050 (affichées, mais sans garantie de précision).
 | ENF3 | Exactitude des distances au Soleil | Écart relatif < 1 % | Idem | Atteint (max 0,19 %) |
 | ENF4 | Fluidité | ≥ 55 images/s en médiane pendant 30 s, sur les deux machines du groupe | `stats.js` ou `renderer.info`, mode « Lisible » puis « Réelle » | Atteint sur une machine (59,9) ; seconde machine à mesurer |
 | ENF5 | Coût de rendu | ≤ 30 appels de dessin par image | `renderer.info.render.calls` | Atteint (23 appels avec les anneaux, l'atmosphère et la Lune) |
-| ENF6 | Temps de chargement | Scène affichée en < 3 s en local | `npm run test:perf` | Atteint (0,46 s) |
-| ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | **Non atteint** : 6 tests en échec (voir `evaluation.md`) |
-| ENF8 | Testabilité | Calcul orbital indépendant de Three.js ; couverture de `src/physics/` ≥ 90 % | `vitest --coverage` | Atteint (98,6 % des instructions, 92,9 % des branches) |
-| ENF9 | Compatibilité | Fonctionne sur les dernières versions de Chrome, Firefox et Edge | `npm run test:browser`, `npm run test:firefox` | Chrome et Firefox testés (échecs dans `evaluation.md`) ; Edge à vérifier |
+| ENF6 | Temps de chargement | Scène affichée en < 3 s en local | `npm run test:perf` | Atteint (0,48 s) |
+| ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | Atteint (voir `evaluation.md`) |
+| ENF8 | Testabilité | Calcul orbital indépendant de Three.js ; couverture de `src/physics/` ≥ 90 % | `vitest --coverage` | Atteint (98,8 % des instructions, 92,9 % des branches) |
+| ENF9 | Compatibilité | Fonctionne sur les dernières versions de Chrome, Firefox et Edge | `npm run test:browser`, `npm run test:firefox` | Chrome et Firefox : tous les tests passent ; Edge à vérifier |
 | ENF10 | Traçabilité des sources | Données, formules et textures citées | README, commentaires du code | Atteint |
 
 **Origine des seuils d'exactitude :** ils ont été proposés par l'IA en écrivant
@@ -64,8 +64,8 @@ pour la table 1800–2050. Nous les avons repris tels quels.
   repéré (Greenwich au centre) ; pour les autres, la face visible à une date
   donnée n'est pas garantie. Aux vitesses élevées (1 mois/s, 1 an/s), la rotation
   est trop rapide pour l'affichage et paraît saccadée (effet stroboscopique).
-- Noms des planètes : en vue d'ensemble, ceux qui en recouvriraient un autre sont
-  masqués (EF14.3).
+- Noms des planètes : ceux qui en recouvriraient un autre sont décalés vers le haut et
+  reliés à leur corps par un trait (EF14.3).
 - Les anneaux de Saturne ne projettent pas d'ombre et n'en reçoivent pas.
 - Terre : l'épaisseur de l'atmosphère est exagérée (5 % du rayon au lieu d'environ
   1,6 %), les nuages ne sont pas représentés et les lumières des villes sont les

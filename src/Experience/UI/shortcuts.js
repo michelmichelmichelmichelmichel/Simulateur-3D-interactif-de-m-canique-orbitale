@@ -25,11 +25,14 @@ export const SHORTCUTS = [
   { action: 'help', letters: ['h'], keys: 'H', label: 'Afficher cette aide' },
 ]
 
-/** Renvoie { action, index } pour un événement clavier, ou null. `index` : rang du corps. */
+/**
+ * Renvoie { action, index } pour un événement clavier, ou null. `index` : rang du corps.
+ * `key` peut manquer : le remplissage automatique de Chrome émet des « keydown » sans touche.
+ */
 export function findShortcut({ code, key, ctrlKey, altKey, metaKey }) {
   if (ctrlKey || altKey || metaKey) return null
   for (const { action, codes = [], numpad = [], letters = [] } of SHORTCUTS) {
-    if (letters.includes(key.toLowerCase())) return { action }
+    if (letters.includes(key?.toLowerCase())) return { action }
     const index = Math.max(codes.indexOf(code), numpad.indexOf(code))
     if (index >= 0) return action === 'body' ? { action, index } : { action }
   }
@@ -37,11 +40,12 @@ export function findShortcut({ code, key, ctrlKey, altKey, metaKey }) {
 }
 
 /**
- * Vrai si l'élément qui a le focus se sert déjà de cette touche : Espace active un bouton,
+ * Vrai si l'élément qui a le focus se sert déjà de cette touche : Espace active un bouton ou
+ * déplie une section,
  * les flèches changent une liste, un champ de saisie reçoit tout. Échap reste toujours disponible.
  */
 export function elementUsesKey(tagName, code) {
   if (code === 'Escape') return false
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tagName)) return true
-  return tagName === 'BUTTON' && code === 'Space'
+  return ['BUTTON', 'SUMMARY'].includes(tagName) && code === 'Space'
 }

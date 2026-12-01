@@ -221,19 +221,76 @@ body {
   z-index: 10;
   top: calc(var(--edge) + var(--hit) + var(--space-2));
   left: calc(var(--edge) + var(--list-width) + var(--space-2));
-  max-width: 320px;
-  padding: var(--space-3) var(--space-4);
+  flex-direction: column;
+  width: 340px;
+  max-height: calc(100dvh - var(--hit) - var(--time-bar-height) - 2 * var(--edge) - 2 * var(--space-2));
   line-height: 1.5;
+  overflow: hidden;
 }
 
-.info strong {
+.info:not(.hidden) {
+  display: flex;
+}
+
+/* Le titre et le bouton de fermeture restent visibles quand le contenu défile */
+.info-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+}
+
+.info h2 {
+  min-width: 0;
   font-size: var(--text-l);
+  overflow-wrap: anywhere;
 }
 
-.info p:last-child {
-  margin-top: var(--space-2);
+.info-content {
+  min-height: 0;
+  padding: 0 var(--space-4) var(--space-2);
+  overflow-y: auto;
+}
+
+.info-section {
+  border-top: 1px solid var(--border);
+}
+
+.info summary {
+  min-height: var(--hit);
+  line-height: var(--hit);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.info summary:hover {
+  color: var(--accent);
+}
+
+.info ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+.info-live .info-line {
+  font-variant-numeric: tabular-nums;
+}
+
+.info .info-sources {
+  margin: var(--space-1) 0 var(--space-3);
   font-size: var(--text-s);
   color: var(--text-muted);
+}
+
+.info a {
+  color: var(--accent);
+}
+
+/* Le contour du focus ne doit pas être coupé par le défilement */
+.info :focus-visible {
+  outline-offset: -2px;
 }
 
 /* --- Aide --- */
@@ -338,6 +395,16 @@ body {
   user-select: none;
 }
 
+.label-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1px;
+}
+
 .label span {
   display: block;
   padding: 0 var(--space-2);
@@ -395,6 +462,13 @@ body {
 /* Fermé, il n'occupe que la place de son titre */
 .lil-gui.lil-auto-place.lil-closed:not(.lil-transition) {
   width: 120px;
+}
+
+/* Tablette : la fiche laisse au moins la moitié de la hauteur à la scène (EF13.8) */
+@media (max-width: 880px) {
+  .info {
+    max-height: 50dvh;
+  }
 }
 
 /* Pas assez de place pour la fiche et le panneau ouvert côte à côte */
@@ -456,10 +530,17 @@ body {
     left: var(--edge);
     right: var(--edge);
     bottom: calc(var(--time-bar-height) + 2 * var(--edge));
-    max-width: none;
-    max-height: min(112px, 35dvh);
-    overflow-y: auto;
-    padding: var(--space-2) var(--space-3);
+    width: auto;
+    /* Avec la barre de temps, au plus la moitié de l'écran (EF13.8) ; basse, pour laisser voir le corps suivi */
+    max-height: clamp(112px, 50dvh - var(--time-bar-height) - 2 * var(--edge), 160px);
+  }
+
+  .info-header {
+    padding-left: var(--space-3);
+  }
+
+  .info-content {
+    padding: 0 var(--space-3) var(--space-1);
   }
 
   /* Sous la barre d'outils */
@@ -473,6 +554,7 @@ body {
 @media (max-height: 500px) {
   .info {
     right: auto;
-    max-width: 36vw;
+    width: 36vw;
+    max-height: min(50dvh, calc(100dvh - var(--hit) - var(--time-bar-height) - 4 * var(--edge)));
   }
 }

@@ -1,11 +1,13 @@
 import * as THREE from 'three'
 import Experience from '../Experience.js'
 import { SUN_RADIUS, sunRadius } from './scale.js'
+import { liveLines } from '../UI/infoSheet.js'
 
 export default class Sun {
   constructor() {
     this.experience = new Experience()
     this.scene = this.experience.scene
+    this.key = 'sun'
     this.label = 'Soleil'
     this.color = '#ffcc33'
 
@@ -33,8 +35,9 @@ export default class Sun {
     this.mesh.scale.setScalar(this.radius / SUN_RADIUS)
   }
 
+  /** Lignes « En direct » de la fiche. */
   getInfo() {
-    return ['Centre du repère héliocentrique']
+    return liveLines(this.key, this.experience.clock.jd)
   }
 
   destroy() {

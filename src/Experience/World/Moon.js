@@ -1,16 +1,10 @@
 import * as THREE from 'three'
 import Experience from '../Experience.js'
-import {
-  moonHeliocentric,
-  moonOrbitPath,
-  moonPhase,
-  moonPhaseName,
-  moonPosition,
-} from '../../physics/moon.js'
-import { axialTilt } from '../../physics/rotation.js'
+import { moonHeliocentric, moonOrbitPath, moonPosition } from '../../physics/moon.js'
 import { MOON_RADIUS, moonToScene, sunDirection } from './scale.js'
-import { orientAxis, rotationPeriodText, spinAngle } from './orientation.js'
+import { orientAxis, spinAngle } from './orientation.js'
 import { ORBIT_HIGHLIGHT_OPACITY, ORBIT_OPACITY } from './Planet.js'
+import { liveLines } from '../UI/infoSheet.js'
 import vertexShader from './shaders/earth.vert.glsl?raw'
 import fragmentShader from './shaders/moon.frag.glsl?raw'
 
@@ -28,6 +22,7 @@ export default class Moon {
     this.experience = new Experience()
     this.scene = this.experience.scene
     this.parent = earth
+    this.key = KEY
     this.label = data.label
     this.color = data.color
     this.radius = MOON_RADIUS
@@ -115,15 +110,9 @@ export default class Moon {
     this.orbit.material.opacity = highlighted ? ORBIT_HIGHLIGHT_OPACITY : ORBIT_OPACITY
   }
 
+  /** Lignes « En direct » de la fiche. */
   getInfo() {
-    const { x, y, z } = this.geocentric
-    const phase = moonPhase(this.jd)
-    return [
-      `Distance à la Terre : ${Math.round(Math.hypot(x, y, z)).toLocaleString('fr-FR')} km`,
-      `Phase : ${moonPhaseName(phase)} (${Math.round(phase.fraction * 100)} % éclairée)`,
-      `Rotation sidérale : ${rotationPeriodText(KEY)}`,
-      `Inclinaison de l'axe : ${axialTilt(KEY, this.jd).toFixed(1)}°`,
-    ]
+    return liveLines(KEY, this.jd)
   }
 
   destroy() {
