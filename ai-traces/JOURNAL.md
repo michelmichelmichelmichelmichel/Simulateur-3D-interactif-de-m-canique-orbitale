@@ -471,7 +471,7 @@ choisir le nombre de satellites de Jupiter.
 
 **Auteur :** Abouabdellah
 **Outil :** Gemini
-**Trace :** Validation manuelle et automatisée sur la seconde machine du groupe
+**Trace :** [Validation manuelle et automatisée sur la seconde machine du groupe](https://share.gemini.google/gj4XEpZ6adOS)
 
 ### Objectif
 Compléter les exigences non fonctionnelles et fonctionnelles restées « non vérifiées » sur une seule machine lors des sessions précédentes : exécution complète des suites sous Windows et Node 22 (`ENF4`, `ENF7`, `ENF14`, `ENF15`), compatibilité Microsoft Edge (`ENF9`) et ergonomie tactile sur smartphone réel (`EF13.8`).
