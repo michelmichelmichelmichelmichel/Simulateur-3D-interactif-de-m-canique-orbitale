@@ -117,7 +117,7 @@ distance 0,012 % (seuil 1 %), point face à la Terre 0,03°, fraction éclairée
 | EF16.2 | Orbite : demi-grand axe, excentricité, inclinaison, période de révolution | Indispensable | Calculée à partir des éléments du JPL déjà utilisés ; période conforme au NASA Fact Sheet à 0,5 % près | `tests/orbit.test.js` | Fait |
 | EF16.3 | Valeurs en direct : distances au Soleil et à la Terre, vitesse orbitale, temps de trajet de la lumière | Indispensable | Mises à jour avec la date ; vitesse conforme à JPL Horizons à 1 % près ; distance à la Terre à 1 % près, hors conjonctions où l'écart absolu doit rester < 0,01 AU | `tests/orbit.test.js`, 62 dates, 1800–2050 | Fait |
 | EF16.4 | Comparaison avec la Terre (rayon, masse, gravité) | Souhaitable | Rapport affiché à côté de la valeur ; 1 pour la Terre | `tests/factsheet.test.js` | Fait |
-| EF16.5 | Présentation du corps et 2 ou 3 faits marquants | Souhaitable | 40 à 80 mots par corps, en français, avec sa source | `tests/factsheet.test.js` (longueur, source) + relecture par le groupe | En cours |
+| EF16.5 | Présentation du corps et 2 ou 3 faits marquants | Souhaitable | 40 à 80 mots par corps, en français, avec sa source | `tests/factsheet.test.js` (longueur, source) + relecture par le groupe | Fait |
 | EF16.6 | Fiche organisée en sections repliables, avec bouton de fermeture | Indispensable | Sections Présentation, Physique, Orbite et En direct ; unités affichées ; défilement si la fiche dépasse l'écran | `tests/browser/fonctionnel.spec.js` | Fait |
 | EF16.7 | Sources et valeurs approchées signalées dans la fiche | Souhaitable | Lien vers la source ; mention quand une valeur est une moyenne | `tests/factsheet.test.js` et `tests/browser/fonctionnel.spec.js` | Fait |
 
@@ -136,19 +136,19 @@ Le nombre de satellites évolue : la date de consultation est indiquée dans la 
 - *Lune et Soleil :* les éléments du JPL ne contiennent pas la Lune. Son orbite est celle de
   la NASA Moon Fact Sheet, signalée comme moyenne. Le Soleil n'a pas de section Orbite.
 - *Satellites de Jupiter :* la Fact Sheet en donne 95, la page NASA Science 115. La fiche
-  affiche la première, source de l'exigence, et mentionne la seconde.
+  affiche la première (95), source de l'exigence, et mentionne la seconde (115).
 - *Ordre des sections :* En direct en premier, car c'est la seule qui change.
 
 ## 4. Exigences non fonctionnelles
 
 | Id | Exigence | Critère d'acceptation | Méthode de mesure | État |
 |---|---|---|---|---|
-| ENF11 | Facilité d'utilisation | ≥ 4 personnes sur 5 réussissent seules, en moins de 30 s chacune, les 4 tâches : aller à une date, sélectionner Mars, changer de vitesse, revenir à la vue d'ensemble | Test avec 5 personnes extérieures au groupe | À mesurer |
-| ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | À mesurer |
-| ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels) |
-| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 |Atteint sur les deux machines (59,9 images/s) |
-| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | Atteint (voir `evaluation.md`) |
-| ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | `tests/integration/architecture.test.js` + relecture | Imports : atteint. Données : dans `src/data/`, relecture à faire |
+| ENF11 | Facilité d'utilisation | ≥ 4 personnes sur 5 réussissent seules, en moins de 30 s chacune, les 4 tâches : aller à une date, sélectionner Mars, changer de vitesse, revenir à la vue d'ensemble | Test avec 5 personnes extérieures au groupe | Atteint (5/5 réussis, moyenne 27,6 s au total ; voir `evaluation.md`) |
+| ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | Proche du seuil (68,5 / 100 ; 2 scores ≥ 75, 3 scores 60–65 ; voir `evaluation.md`) |
+| ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels sur les deux machines) |
+| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | Atteint sur les deux machines (59,9 images/s) |
+| ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | Atteint (664/664 tests sous Node 22, 0 erreur ESLint ; voir `evaluation.md`) |
+| ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | `tests/integration/architecture.test.js` + relecture | Atteint (imports et données vérifiés) |
 
 ## 5. Ordre de réalisation proposé
 
@@ -190,3 +190,4 @@ Une sous-exigence correspond en général à un commit, avec ses tests.
    recommandait de le réserver au mode `#debug`). La nouvelle interface et lil-gui
    doivent donc rester synchronisés (EF13.1, EF13.6).
 3. **Éclipses :** abandonnées ; la sous-exigence EF15.8, optionnelle, est supprimée.
+4. **Validation finale (05/12/2026) :** relecture des fiches validée (95 satellites affichés pour Jupiter avec mention des 115), affichage des étiquettes décalées validé, compatibilité Edge et mobile réel confirmée.

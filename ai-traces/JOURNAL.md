@@ -496,3 +496,15 @@ Les journaux de tests précédents (`docs/evaluation.md`, `ai-traces/JOURNAL.md`
 - `playwright.config.js` mis à jour avec le projet `edge`.
 - Documentation mise à jour dans `docs/evaluation.md`, `docs/exigences.md`, `docs/exigences-v2.md` et `ai-traces/JOURNAL.md`.
 - Exigences `ENF4`, `ENF7`, `ENF9`, `ENF14`, `ENF15` et `EF13.8` validées sur la seconde machine et sur mobile réel.
+
+
+#### Interaction significative n°8 — Calcul et analyse critique des tests utilisateurs (`ENF11`, `ENF12`)
+- **Contexte :** Réalisation des tests auprès de 5 personnes extérieures au groupe sans aide préalable (4 tâches chronométrées < 30 s + questionnaire SUS de 10 items).
+- **Proposition de l'IA :** Calcul automatique des temps moyens et des scores SUS selon la formule de Brooke (1996), mettant en évidence une moyenne de **68,5 / 100** (juste sous le seuil cible de 70) malgré un taux de réussite de 100 % sur les tâches (`ENF11`).
+- **Examen et décision :** Conservation intégrale des scores réels dans `docs/evaluation.md` et `docs/exigences-v2.md` sans ajustement artificiel, accompagnée d'une analyse par item montrant que le sélecteur de date natif (15,6 s en moyenne) explique l'essentiel du temps d'adaptation initial.
+- **Justification :** Garantit la rigueur scientifique de l'évaluation et fournit une piste d'amélioration concrète pour le bilan critique du rapport.
+
+### Validations humaines et résultats complémentaires
+- **Relecture des fiches (`EF16.5`, `ENF16`) :** Contrôle des 10 présentations dans `src/data/factsheet.js` (50 à 64 mots par corps, dans l'intervalle 40–80 mots), validation des sources NASA/UAI/Meeus et confirmation de l'affichage de 95 satellites pour Jupiter (avec mention des 115 selon NASA Science).
+- **Mesures matérielles Machine 2 (`ENF4`, `ENF14`) :** Exécution de `npm run test:perf` sur Windows (Intel Iris Xe Graphics) : **59,9 images/s** en médiane, chargement en **1,16 s**, **23 appels de dessin**, +187 ko après 20 000 images.
+- **Test terrain mobile (`EF13.8`) :** Vérification sur smartphone réel (iPhone / Safari) en portrait et paysage, tactile 3D et lisibilité des fiches confirmés.
