@@ -17,7 +17,8 @@
     "test:firefox": "playwright test --project=firefox",
     "test:perf": "playwright test --project=performance",
     "test:security": "vitest run tests/security && playwright test --project=securite && npm audit --audit-level=high",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:edge": "playwright test --project=edge"
   },
   "dependencies": {
     "lil-gui": "^0.21.0",

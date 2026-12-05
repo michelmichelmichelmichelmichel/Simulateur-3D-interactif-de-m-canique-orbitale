@@ -6,6 +6,7 @@ import { defineConfig } from '@playwright/test'
  */
 const PORT = 4179
 const chrome = { channel: 'chrome' }
+const edge = { channel: 'msedge' }
 // Carte graphique réelle, même sans fenêtre : sans Vulkan, Chrome repasse en rendu logiciel.
 // Les tests de fluidité sont ignorés si la carte n'est pas disponible.
 const chromeWithGpu = {
@@ -27,6 +28,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'chrome', testMatch: 'fonctionnel.spec.js', use: chrome },
+    { name: 'edge', testMatch: 'fonctionnel.spec.js', use: edge },
     {
       name: 'firefox',
       testMatch: 'fonctionnel.spec.js',

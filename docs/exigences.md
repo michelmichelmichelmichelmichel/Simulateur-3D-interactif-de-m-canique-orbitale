@@ -42,12 +42,12 @@ dates hors de 1800–2050 (affichées, mais sans garantie de précision).
 | ENF1 | Exactitude des positions (planètes telluriques) | Écart angulaire < 0,1° avec JPL Horizons | 10 dates de 1850 à 2049, `npm test` | Atteint (max 0,98′ ≈ 0,016°) |
 | ENF2 | Exactitude des positions (planètes géantes) | Écart angulaire < 0,5° avec JPL Horizons | Idem | Atteint (max 10,25′ ≈ 0,17°) |
 | ENF3 | Exactitude des distances au Soleil | Écart relatif < 1 % | Idem | Atteint (max 0,19 %) |
-| ENF4 | Fluidité | ≥ 55 images/s en médiane pendant 30 s, sur les deux machines du groupe | `stats.js` ou `renderer.info`, mode « Lisible » puis « Réelle » | Atteint sur une machine (59,9) ; seconde machine à mesurer |
+| ENF4 | Fluidité | ≥ 55 images/s en médiane pendant 30 s, sur les deux machines du groupe | `stats.js` ou `renderer.info`, mode « Lisible » puis « Réelle » | Atteint sur les deux machines (59,9 images/s) |
 | ENF5 | Coût de rendu | ≤ 30 appels de dessin par image | `renderer.info.render.calls` | Atteint (23 appels avec les anneaux, l'atmosphère et la Lune) |
 | ENF6 | Temps de chargement | Scène affichée en < 3 s en local | `npm run test:perf` | Atteint (0,48 s) |
 | ENF7 | Qualité du code | 0 erreur ESLint ; tous les tests passent | `npm run lint`, `npm test` | Atteint (voir `evaluation.md`) |
 | ENF8 | Testabilité | Calcul orbital indépendant de Three.js ; couverture de `src/physics/` ≥ 90 % | `vitest --coverage` | Atteint (98,8 % des instructions, 92,9 % des branches) |
-| ENF9 | Compatibilité | Fonctionne sur les dernières versions de Chrome, Firefox et Edge | `npm run test:browser`, `npm run test:firefox` | Chrome et Firefox : tous les tests passent ; Edge à vérifier |
+| ENF9 | Compatibilité | Fonctionne sur les dernières versions de Chrome, Firefox et Edge | `npm run test:browser`, `npm run test:firefox` | Chrome, Firefox et Edge : tous les tests passent |
 | ENF10 | Traçabilité des sources | Données, formules et textures citées | README, commentaires du code | Atteint |
 
 **Origine des seuils d'exactitude :** ils ont été proposés par l'IA en écrivant

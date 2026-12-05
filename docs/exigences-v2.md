@@ -52,7 +52,7 @@ Ce que les exigences suivantes corrigent dans l'interface actuelle :
 | EF13.5 | Transition fluide de la caméra vers le corps choisi | Souhaitable | Durée entre 0,5 et 1,5 s ; arrive sur le corps même si le temps s'écoule ; interrompue par une action de l'utilisateur ; immédiate si le système demande moins d'animations | `tests/cameraMotion.test.js` + contrôle | Fait |
 | EF13.6 | Réglages d'échelle et d'affichage dans le panneau lil-gui, conservé, repliable, libellés complets | Indispensable | Aucun libellé tronqué ; panneau fermé par défaut ; ne recouvre pas la nouvelle interface ; les 5 modes et toutes les options actuelles sont conservés | Contrôle dans le navigateur | Fait |
 | EF13.7 | Utilisation au clavier et aide des raccourcis | Souhaitable | Chaque commande est atteignable avec Tab et a un focus visible ; Espace et Échap gardent leur rôle ; l'aide liste tous les raccourcis | `tests/shortcuts.test.js` + contrôle | Fait |
-| EF13.8 | Utilisation sur téléphone et tablette | Souhaitable | À 360 × 640 px : aucun panneau hors écran, boutons d'au moins 44 × 44 px, la fiche laisse au moins la moitié de la hauteur à la scène | Mode appareil de Chrome | Fait |
+| EF13.8 | Utilisation sur téléphone et tablette | Souhaitable | À 360 × 640 px : aucun panneau hors écran, boutons d'au moins 44 × 44 px, la fiche laisse au moins la moitié de la hauteur à la scène | Mode appareil de Chrome + test réel sur iPhone (iOS / Safari) | Fait |
 
 ### EF14 — Interface plus agréable à regarder
 
@@ -146,7 +146,7 @@ Le nombre de satellites évolue : la date de consultation est indiquée dans la 
 | ENF11 | Facilité d'utilisation | ≥ 4 personnes sur 5 réussissent seules, en moins de 30 s chacune, les 4 tâches : aller à une date, sélectionner Mars, changer de vitesse, revenir à la vue d'ensemble | Test avec 5 personnes extérieures au groupe | À mesurer |
 | ENF12 | Satisfaction | Score SUS moyen ≥ 70 | Questionnaire SUS (J. Brooke, 1996), mêmes personnes | À mesurer |
 | ENF13 | Coût de rendu (précise ENF5) | Toujours ≤ 30 appels de dessin ; 21 avant la Lune, 23 avec elle et son orbite | `renderer.info.render.calls` | Atteint (23 appels) |
-| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 | Atteint sur une machine (59,9 images/s) |
+| ENF14 | Fluidité de l'interface (précise ENF4) | Le seuil de ENF4 tient avec la fiche ouverte et le temps en marche | Comme ENF4 |Atteint sur les deux machines (59,9 images/s) |
 | ENF15 | Non-régression | EF1 à EF12 restent satisfaites ; tous les tests existants passent | `npm test`, `npm run lint` + contrôle | Atteint (voir `evaluation.md`) |
 | ENF16 | Indépendance de l'interface et du calcul | Aucun import de Three.js dans `src/physics/` ; aucune donnée de fiche écrite dans le code d'affichage | `tests/integration/architecture.test.js` + relecture | Imports : atteint. Données : dans `src/data/`, relecture à faire |
 

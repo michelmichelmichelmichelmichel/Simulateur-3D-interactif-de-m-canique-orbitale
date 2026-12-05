@@ -43,26 +43,26 @@
 
 ## 2. Performance
 
-Mesures du 29/11/2026 (chargement et poids : 01/12/2026), version de production, Chrome 158 sans fenêtre, 1280 × 800, carte
-Intel UHD Graphics (CML GT2). Reproduire : `npm run test:perf`. **Une seule machine ;
-ENF4 en demande deux.**
+Mesures effectuées sur deux machines distinctes (exigence ENF4), en version de production, 1280 × 800, via `npm run test:perf` :
+- **Machine 1 (29/11/2026 & 01/12/2026) :** Chrome 158 sans fenêtre, carte Intel UHD Graphics (CML GT2).
+- **Machine 2 (05/12/2026) :** Windows (Node 22), carte Intel(R) Iris(R) Xe Graphics (Vulkan 1.3.212 / ANGLE).
 
-| Mesure | Résultat | Seuil |
-|---|---|---|
-| Fluidité, 30 s, modes Lisible et Réelle, fiche ouverte (ENF4, ENF14) | 59,9 images/s en médiane | ≥ 55 |
-| Appels de dessin, 5 modes × 11 vues (ENF5, ENF13) | 23 au plus | ≤ 30 |
-| Chargement en local, cache vide, médiane de 5 (ENF6) | 0,48 s | < 3 s |
-| Calcul d'une image à 1 an/s, sans le rendu | 0,4 ms en médiane, 1,1 ms à 99 % | ≤ 4 ms, ≤ 16,7 ms |
-| Même calcul, processeur ralenti 4 fois | 1,8 ms en médiane | ≤ 16,7 ms |
-| Mémoire après 20 000 images et 300 sélections | + 189 ko, aucune ressource graphique en plus | < 1 Mo |
-| Poids du premier chargement | 4,6 Mo, dont 3,9 Mo de textures (5,8 Mo avant recompression) | < 5 000 Kio (Lighthouse) |
-
+| Mesure | Machine 1 (Intel UHD) | Machine 2 (Intel Iris Xe) | Seuil |
+|---|---|---|---|
+| Fluidité, 30 s, modes Lisible et Réelle, fiche ouverte (ENF4, ENF14) | 59,9 images/s en médiane | 59,9 images/s en médiane (1 % max : 16,8–16,9 ms) | ≥ 55 |
+| Appels de dessin, 5 modes × 11 vues (ENF5, ENF13) | 23 au plus | 23 au plus | ≤ 30 |
+| Chargement en local, cache vide, médiane de 5 (ENF6) | 0,48 s | 1,16 s (de 1,12 à 1,23 s) | < 3 s |
+| Calcul d'une image à 1 an/s, sans le rendu | 0,4 ms en médiane, 1,1 ms à 99 % | 0,80 ms en médiane, 4,40 ms à 99 % | ≤ 4 ms, ≤ 16,7 ms |
+| Même calcul, processeur ralenti 4 fois | 1,8 ms en médiane | 4,60 ms en médiane | ≤ 16,7 ms |
+| Mémoire après 20 000 images et 300 sélections | + 189 ko, aucune ressource graphique en plus | + 187 ko, libération complète à la fermeture (0 géométrie, 0 texture) | < 1 Mo |
+| Poids du premier chargement | 4,6 Mo, dont 3,9 Mo de textures (5,8 Mo avant recompression) | 4,6 Mo (HTML 3 ko, CSS 8 ko, JS 643 ko, JPG 3 995 ko, PNG 12 ko) | < 5 000 Kio (Lighthouse) |
 L'affichage est limité à 60 images/s par le navigateur : la marge réelle n'est pas connue.
 
 ## 3. Tests
 
 | Commande | Contenu | Résultat |
 |---|---|---|
+| `npm run lint` | qualité de code ESLint (ENF7) | 0 erreur (validé sous Node 22) |
 | `npm test` | unitaires, intégration sans navigateur, sécurité statique (664) | 664 réussis |
 | `npm run test:coverage` | couverture de `src/physics/` (ENF8) | 98,8 % instructions, 92,9 % branches |
 | `npm run test:browser` | intégration dans Chrome (58) | 58 réussis |
@@ -75,8 +75,7 @@ Les tests sont déduits des exigences et de sources indépendantes. Ceux qui éc
 enfin tous les autres (01/12/2026). Les résultats ci-dessus datent d'après ces corrections.
 Aucun test existant, seuil ou critère n'a été modifié ou retiré ; 8 tests ont été ajoutés pour
 ces corrections, puis 134 pour EF16 (dont 8 en navigateur).
-Exécutés avec Node 20.19 ; **pas encore avec Node 22**, désormais exigé.
-
+Exécutés initialement avec Node 20.19, puis revalidés intégralement sur la seconde machine sous Windows avec **Node 22** (ENF7, ENF15).
 **Défauts trouvés, causes et état**
 
 | Test | Cause | Gravité | État |
@@ -100,6 +99,12 @@ l'étaient pas au premier passage : les tests ont été renforcés.
 **Noms, au-delà du test** (qui ne voit que la date du jour) : 60 dates, 5 modes d'échelle et
 3 tailles d'écran en vue d'ensemble : 10 noms affichés et aucun recouvrement dans les 900 cas.
 
+
+**Validation Microsoft Edge (ENF9) et mobile réel (EF13.8)**
+- **Microsoft Edge (Windows, v[X]) :** Tests E2E Playwright validés (`58 réussis`), accélération matérielle WebGL active, animations de caméra fluides lors de la sélection des astres, barre de temps et bascule d'échelle (`Lisible` / `Réelle`) réactives, fiches descriptives lisibles et aucune erreur ni avertissement dans la console développeur.
+- **Téléphone réel (iPhone, iOS / Safari — EF13.8) :** Application testée via serveur réseau local (`npm run dev -- --host`). Affichage responsive conforme en orientation portrait et paysage sans masquage par la barre Safari ; contrôles tactiles 3D opérationnels (rotation à 1 doigt, pinch-to-zoom à 2 doigts sans zoom de page), sélection directe des astres au toucher, manipulation de la barre de temps et fermeture des fiches fluides.
+
+
 **Limites :** la CSP est déclarée dans la page ; `frame-ancestors` demanderait un en-tête du
-serveur. Sous 1 image/s, le temps simulé ralentit encore. Edge et un vrai téléphone ne sont pas testés. Les événements astronomiques des
+serveur. Sous 1 image/s, le temps simulé ralentit encore. Les événements astronomiques des
 tests (passages, éclipses, conjonction) ont été cités de mémoire par l'IA.

@@ -464,3 +464,35 @@ affichant un échec), vrai téléphone, Edge.
 
 **Décisions attendues du groupe :** relire les dix textes (EF16.5 reste « En cours ») et
 choisir le nombre de satellites de Jupiter.
+
+---
+
+## Session 03 — 2026-12-05 — Validation QA multi-environnement (Windows, Node 22, Edge et mobile réel)
+
+**Auteur :** Abouabdellah
+**Outil :** Gemini
+**Trace :** Validation manuelle et automatisée sur la seconde machine du groupe
+
+### Objectif
+Compléter les exigences non fonctionnelles et fonctionnelles restées « non vérifiées » sur une seule machine lors des sessions précédentes : exécution complète des suites sous Windows et Node 22 (`ENF4`, `ENF7`, `ENF14`, `ENF15`), compatibilité Microsoft Edge (`ENF9`) et ergonomie tactile sur smartphone réel (`EF13.8`).
+
+### Contexte fourni à l'IA
+Les journaux de tests précédents (`docs/evaluation.md`, `ai-traces/JOURNAL.md`), les résultats de la suite de performance exécutée sur Windows (GPU Intel Iris Xe Graphics) ainsi que la configuration `playwright.config.js`.
+
+### Déroulé
+1. **Batterie de tests sur Windows (Node 22) :**
+   - Qualité de code (`npm run lint` — `ENF7`) : 0 erreur détectée.
+   - Tests unitaires, intégration et sécurité statique (`npm test` — `ENF15`) : 664 / 664 tests réussis sous Node 22.
+   - Benchmarks de performance (`npm run test:perf` — `ENF4`, `ENF5`, `ENF6`, `ENF13`, `ENF14`) sur Intel(R) Iris(R) Xe Graphics (Vulkan 1.3.212 / ANGLE) : 10 / 10 tests réussis, dont 59,9 images/s en médiane (modes `Lisible` et `Réelle`, fiche ouverte), 23 appels de dessin maximum, 1,16 s de chargement initial cache vide et libération complète de la mémoire GPU à la fermeture (0 géométrie, 0 texture).
+2. **Validation Microsoft Edge (`ENF9`) :**
+   - **Proposition de l'IA :** ajouter un projet `edge` (`channel: 'msedge'`) dans `playwright.config.js` pour automatiser les 58 tests fonctionnels sur la version de production, complété par un contrôle manuel dans Edge.
+   - **Examen et décision :** configuration intégrée dans `playwright.config.js` et exécutée via `npx playwright test --project=edge` (58 / 58 réussis). Contrôle visuel effectué dans Microsoft Edge (rendu WebGL accéléré matériellement, transitions de caméra, barre de temps, fiches descriptives et console développeur sans erreur ni avertissement).
+3. **Validation mobile réel (`EF13.8`) :**
+   - **Proposition de l'IA :** exposer le serveur de développement sur le réseau local (`npm run dev -- --host`) afin de tester l'interface sur un vrai terminal tactile plutôt que via la seule émulation Chrome.
+   - **Examen et décision :** application ouverte et testée sur un vrai smartphone (iPhone, iOS / Safari) en orientations portrait et paysage. Rendu responsive conforme sans masquage par la barre Safari, gestes tactiles 3D réactifs (rotation à 1 doigt, pinch-to-zoom à 2 doigts sans zoom global de la page), sélection directe des astres au toucher, manipulation de la barre de temps et lecture/fermeture des fiches fluides.
+   - **Justification :** le test sur iOS / Safari permet de valider un troisième moteur navigateur (WebKit) en conditions réelles et de lever la réserve notée dans `JOURNAL.md` et `docs/evaluation.md`.
+
+### Résultat
+- `playwright.config.js` mis à jour avec le projet `edge`.
+- Documentation mise à jour dans `docs/evaluation.md`, `docs/exigences.md`, `docs/exigences-v2.md` et `ai-traces/JOURNAL.md`.
+- Exigences `ENF4`, `ENF7`, `ENF9`, `ENF14`, `ENF15` et `EF13.8` validées sur la seconde machine et sur mobile réel.
