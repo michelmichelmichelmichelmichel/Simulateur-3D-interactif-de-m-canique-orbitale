@@ -1,9 +1,8 @@
 # Simulateur 3D interactif de mécanique orbitale
 
-[2627-M2IA-Projet] Huynh_Laporte--Marsan_Abouabdellah
 
 Projet intégré du module **IA avancée pour le développement logiciel** (M2, 2026–2027).
-
+**Dépôt GitHub :** https://github.com/michelmichelmichelmichelmichel/Simulateur-3D-interactif-de-m-canique-orbitale
 ## Présentation
 
 Visualiseur 3D du système solaire accessible depuis le navigateur, développé avec
@@ -31,6 +30,7 @@ npm run test:perf       # performance
 npm run test:security   # sécurité et dépendances
 npm run lint    # analyse statique (ESLint)
 npm run build   # build de production dans dist/
+npm run test:edge # intégration dans Microsoft Edge (Playwright)
 ```
 
 Ajouter `#debug` à l'URL pour afficher le panneau de réglages (lil-gui).
@@ -81,7 +81,10 @@ Voir [`ai-traces/README.md`](ai-traces/README.md).
 
 ## Version de remise
 
-À compléter : tag Git `rendu-final`.
+
+* **Dépôt officiel :** https://github.com/michelmichelmichelmichelmichel/Simulateur-3D-interactif-de-m-canique-orbitale
+* **Version correspondant à la remise eLearn :** tag Git `rendu-final` 
+* **Rapport final :** (./rapport_final.pdf)
 
 ---
 
