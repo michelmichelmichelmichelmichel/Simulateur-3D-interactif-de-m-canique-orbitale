@@ -3,6 +3,8 @@
 
 Projet intégré du module **IA avancée pour le développement logiciel** (M2, 2026–2027).
 **Dépôt GitHub :** https://github.com/michelmichelmichelmichelmichel/Simulateur-3D-interactif-de-m-canique-orbitale
+**Application en ligne :** https://systeme-solaire-3d.vercel.app (hébergée sur Vercel)
+
 ## Présentation
 
 Visualiseur 3D du système solaire accessible depuis le navigateur, développé avec

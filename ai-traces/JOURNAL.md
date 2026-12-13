@@ -508,3 +508,32 @@ Les journaux de tests précédents (`docs/evaluation.md`, `ai-traces/JOURNAL.md`
 - **Relecture des fiches (`EF16.5`, `ENF16`) :** Contrôle des 10 présentations dans `src/data/factsheet.js` (50 à 64 mots par corps, dans l'intervalle 40–80 mots), validation des sources NASA/UAI/Meeus et confirmation de l'affichage de 95 satellites pour Jupiter (avec mention des 115 selon NASA Science).
 - **Mesures matérielles Machine 2 (`ENF4`, `ENF14`) :** Exécution de `npm run test:perf` sur Windows (Intel Iris Xe Graphics) : **59,9 images/s** en médiane, chargement en **1,16 s**, **23 appels de dessin**, +187 ko après 20 000 images.
 - **Test terrain mobile (`EF13.8`) :** Vérification sur smartphone réel (iPhone / Safari) en portrait et paysage, tactile 3D et lisibilité des fiches confirmés.
+## Session 04 — 2026-12-14 — Mise en ligne sur Vercel
+
+**Auteur :** Laporte--Marsan
+**Outil :** Claude Code (application de bureau)
+**Trace :** à exporter à la clôture de la session
+
+### Objectif
+Rendre l'application consultable par tous, sans installation, comme dans le
+cours de Bruno Simon (Three.js Journey), qui déploie ses projets sur Vercel.
+
+### Déroulé
+- **Proposition de l'IA :** déployer le site statique produit par Vite
+  (`vite build` → `dist/`) avec la CLI Vercel (`npx vercel`), plutôt que GitHub
+  Pages (qui imposerait de régler `base` dans `vite.config.js` et d'ajouter un
+  workflow). Vérification préalable que `npm run build` réussit.
+- **Examen et décision :** déploiement lancé par l'étudiant depuis son
+  terminal ; connexion au compte Vercel faite par lui seul (l'IA ne manipule
+  pas d'identifiants). Réglages détectés par Vercel conservés (Vite, `dist`).
+- **Refus d'une option proposée par Vercel :** la liaison automatique au dépôt
+  GitHub (déploiement à chaque push) n'a pas été activée : le dépôt appartient
+  à un autre membre du groupe et la version est figée par le tag `rendu-final`.
+- **Incident :** dans PowerShell, `npx` était bloqué par la politique
+  d'exécution des scripts ; contourné en utilisant Git Bash (ou `npx.cmd`).
+
+### Résultat
+- Application en ligne : https://systeme-solaire-3d.vercel.app
+- Vérification par l'IA dans un navigateur : page chargée, aucune erreur dans
+  la console, les 12 textures servies (HTTP 200).
+- `.vercel` ajouté au `.gitignore` (dossier de liaison local, non versionné).
