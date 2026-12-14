@@ -11,6 +11,17 @@ examen → décision → justification.
 **Outil :** Claude Code
 **Trace :** `sessions/2026-11-21_01_cadrage-et-demo.md` (lisible) et `.jsonl` (brut)
 
+> **Ré-export complet (2026-12-14).** Le premier export (21/11, 18 h 49) s'arrêtait
+> avant les extensions EF9, EF10 et EF12 et l'option de rotation. La conversation
+> Claude Code s'est en fait poursuivie jusqu'au 14/12 : elle couvre aussi
+> l'explication de l'architecture, la récupération du travail des collègues et la
+> mise en ligne (session 04). Les fichiers de trace contiennent désormais toute
+> cette conversation, du 2026-11-21 15:16 au 2026-12-14 22:01 UTC ; toutes les
+> entrées du premier export y figurent à l'identique. La conversation a été
+> résumée automatiquement deux fois par l'application (autocompact, 21/11 vers
+> 19 h 09 et 13/12 vers 15 h 26 UTC) : les résumés sont visibles dans la trace, et
+> les échanges antérieurs y restent conservés en entier.
+
 ### Objectif
 Comprendre les consignes, définir le sujet et le périmètre, initialiser le dépôt.
 
@@ -214,7 +225,9 @@ navigateur, l'horloge n'avançait donc pas.
 
 **Auteur :** à compléter par le groupe
 **Outil :** Claude Code (extension VS Code)
-**Trace :** à exporter à la clôture de la session
+**Trace :** non disponible dans le dépôt. La conversation a eu lieu sur la machine
+d'un autre membre du groupe ; elle n'existe pas sur la machine où les autres traces
+ont été exportées (vérifié le 2026-12-14) et doit être exportée par son auteur.
 
 **Demande :** « modifie le programme pour faire l'exigence EF11 ».
 
@@ -512,7 +525,8 @@ Les journaux de tests précédents (`docs/evaluation.md`, `ai-traces/JOURNAL.md`
 
 **Auteur :** Laporte--Marsan
 **Outil :** Claude Code (application de bureau)
-**Trace :** à exporter à la clôture de la session
+**Trace :** même conversation que la session 01, dans
+`sessions/2026-11-21_01_cadrage-et-demo.md` et `.jsonl` (échanges du 13/12 et du 14/12)
 
 ### Objectif
 Rendre l'application consultable par tous, sans installation, comme dans le
