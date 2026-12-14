@@ -17,7 +17,9 @@ if (!input || !name) {
   process.exit(1)
 }
 
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
+// (?<!\\) : ne pas avaler la lettre d'un échappement JSON (\n, \t…) placé juste
+// avant l'adresse, ce qui rendait la ligne du .jsonl invalide.
+const EMAIL = /(?<!\\)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
 // Adresses génériques à conserver (attribution des commits)
 const KEEP = new Set(['noreply@anthropic.com'])
 let masked = 0
